@@ -9,6 +9,12 @@ A browser extension for Google Chrome, Mozilla Firefox, and Microsoft Edge that 
 -   [Chrome Web Store](https://chrome.google.com/webstore/detail/inject-jyutping/lfgpgjkjglogbndlkikjgbbfoiofbdjp)
 -   [Firefox Browser Add-On](https://addons.mozilla.org/firefox/addon/inject-jyutping/)
 
+<h2>Shortcut <ruby>快<rt>faai3</rt></ruby> <ruby>捷<rt>zit6</rt></ruby> <ruby>鍵<rt>gin6</rt></ruby></h2>
+
+預設快捷鍵係 **`Alt+Shift+J`**（可以喺瀏覽器嘅擴充功能快捷鍵設定度自定義），用嚟即時開關目前頁面嘅粵拼顯示。
+
+The default keyboard shortcut is **`Alt+Shift+J`** (customizable in your browser's extension shortcut settings) to toggle Jyutping display on the current page.
+
 <h2>Preview <ruby>預<rt>jyu6</rt></ruby> <ruby>覽<rt>laam5</rt></ruby></h2>
 
 ![Demo](./demo.jpg)

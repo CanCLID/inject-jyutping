@@ -24,11 +24,11 @@ const refreshPromptText = document.getElementById('refresh-prompt-text') as HTML
 /* Handle state change */
 autoInjectCheckbox.addEventListener('click', () => {
     browser.storage.local.set({ enabled: autoInjectCheckbox.checked });
-    refreshPromptText.innerHTML = i('refreshPromptText');
+    refreshPromptText.textContent = i('refreshPromptText');
 });
 
 /* Contour handle state change */
 contourDisplayCheckbox.addEventListener('click', () => {
     browser.storage.local.set({ contourEnabled: contourDisplayCheckbox.checked });
-    refreshPromptText.innerHTML = i('refreshPromptText');
+    refreshPromptText.textContent = i('refreshPromptText');
 });

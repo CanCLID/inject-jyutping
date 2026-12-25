@@ -19,5 +19,8 @@
     },
     "refreshPromptText": {
         "message": "請重新載入頁面以使變更生效。"
+    },
+    "commandToggleJyutping": {
+        "message": "開關粵拼顯示"
     }
 }

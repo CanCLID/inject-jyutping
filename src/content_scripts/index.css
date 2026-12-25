@@ -11,3 +11,7 @@ ruby.inject-jyutping > rt::after {
     content: attr(data-content);
     font-family: Segoe UI;
 }
+
+html.inject-jyutping-hidden ruby.inject-jyutping > rt {
+    display: none;
+}

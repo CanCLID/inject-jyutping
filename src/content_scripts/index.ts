@@ -43,75 +43,112 @@ function makeRuby(ch: string, pronunciation: string): Element {
     return ruby;
 }
 
+const IGNORED_SELECTOR = 'ruby, option, textarea, script, style, noscript, title, svg';
+
+function isIgnoredElement(element: Element | null): boolean {
+    if (!element) {
+        return true;
+    }
+    if (element.closest(IGNORED_SELECTOR) !== null) {
+        return true;
+    }
+    return element instanceof HTMLElement && element.isContentEditable;
+}
+
+function getClosestLang(element: Element | null): string {
+    return (element?.closest('[lang]:not([lang=""])') as HTMLElement | null)?.lang || '';
+}
+
 const port = browser.runtime.connect();
 const mm: MessageManager<{ convert(msg: string): [string, string | null][] }> = new MessageManager(port);
+const pendingNodes = new WeakMap<Node, string>();
+
 const mo = new MutationObserver(changes => {
     for (const change of changes) {
-        for (const node of change.addedNodes) {
-            const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentNode;
-            forEachText(node, convertText, ((element as Element)?.closest?.('[lang]') as HTMLElement)?.lang);
+        if (change.type === 'characterData') {
+            const target = change.target;
+            forEachText(target, convertText, getClosestLang(target.parentElement));
+        } else {
+            for (const node of change.addedNodes) {
+                const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+                forEachText(node, convertText, getClosestLang(element));
+            }
         }
     }
 });
 
 function forEachText(node: Node, callback: (node: Node) => void, lang = '') {
-    if (!isTargetLang(lang)) {
-        return;
-    }
     if (node.nodeType === Node.TEXT_NODE) {
+        if (!isTargetLang(lang) || isIgnoredElement(node.parentElement)) {
+            return;
+        }
         if (hasHanChar(node.nodeValue || '')) {
             callback(node);
         }
     } else if (node.nodeType === Node.ELEMENT_NODE) {
-        // Ignore certain HTML elements
-        if (['RUBY', 'OPTION', 'TEXTAREA', 'SCRIPT', 'STYLE'].includes(node.nodeName)) {
+        const element = node as Element;
+        if (isIgnoredElement(element)) {
             return;
         }
-        for (const child of node.childNodes) {
-            forEachText(child, callback, (node as HTMLElement).lang);
+        const effectiveLang = (element as HTMLElement).lang || lang;
+        if (!isTargetLang(effectiveLang)) {
+            return;
+        }
+        for (const child of element.childNodes) {
+            forEachText(child, callback, effectiveLang);
         }
     }
 }
 
 const toneReplacements: Record<string, string> = {
-  '1': 'ˉ¹',
-  '2': '´²',
-  '3': '-³',
-  '4': 'ˎ₄',
-  '5': 'ˏ₅',
-  '6': 'ˍ₆'
+    '1': 'ˉ¹',
+    '2': '´²',
+    '3': '-³',
+    '4': 'ˎ₄',
+    '5': 'ˏ₅',
+    '6': 'ˍ₆',
 };
 
 const regex = /[1-6]/g;
 
 async function convertText(node: Node) {
-    const conversionResults = await mm.sendMessage('convert', node.nodeValue || '');
-    const newNodes = document.createDocumentFragment();
-    for (const [k, v] of conversionResults) {
-        if (v === null) {
-            newNodes.appendChild(document.createTextNode(k));
-        } else {
-            const processedV = contourEnabled
-                ? v.replace(regex, digit => toneReplacements[digit])
-                : v;
-            newNodes.appendChild(makeRuby(k, processedV));
+    const text = node.nodeValue || '';
+    if (!text || pendingNodes.get(node) === text) {
+        return;
+    }
+    pendingNodes.set(node, text);
+    try {
+        const conversionResults = await mm.sendMessage('convert', text);
+        if (pendingNodes.get(node) !== text || !node.isConnected || node.nodeValue !== text) {
+            return;
+        }
+        if (isIgnoredElement(node.parentElement)) {
+            return;
+        }
+        const newNodes = document.createDocumentFragment();
+        for (const [k, v] of conversionResults) {
+            if (v === null) {
+                newNodes.appendChild(document.createTextNode(k));
+            } else {
+                const processedV = contourEnabled ? v.replace(regex, digit => toneReplacements[digit]) : v;
+                newNodes.appendChild(makeRuby(k, processedV));
+            }
+        }
+        node.parentNode?.replaceChild(newNodes, node);
+    } finally {
+        if (pendingNodes.get(node) === text) {
+            pendingNodes.delete(node);
         }
     }
-    if (node.isConnected) {
-        node.parentNode?.replaceChild(newNodes, node);
+}
+
+let initialized = false;
+
+function init() {
+    if (initialized || !document.body) {
+        return;
     }
-}
-
-function once(fn: () => void) {
-    let called = false;
-    return () => {
-        if (called) return;
-        called = true;
-        fn();
-    };
-}
-
-const init = once(() => {
+    initialized = true;
     forEachText(document.body, convertText, document.body.lang || document.documentElement.lang);
     // Listen for new added nodes, or content changes of nodes
     mo.observe(document.body, {
@@ -119,11 +156,21 @@ const init = once(() => {
         childList: true,
         subtree: true,
     });
-});
+}
 
 browser.runtime.onMessage.addListener(msg => {
-    if (typeof msg === 'object' && msg && 'name' in msg && msg.name === 'do-inject-jyutping') {
-        init();
+    if (typeof msg === 'object' && msg && 'name' in msg) {
+        if (msg.name === 'do-inject-jyutping') {
+            document.documentElement.classList.remove('inject-jyutping-hidden');
+            init();
+        } else if (msg.name === 'toggle-jyutping') {
+            if (!initialized) {
+                document.documentElement.classList.remove('inject-jyutping-hidden');
+                init();
+            } else {
+                document.documentElement.classList.toggle('inject-jyutping-hidden');
+            }
+        }
     }
     return undefined;
 });

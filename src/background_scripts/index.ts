@@ -13,8 +13,19 @@ browser.runtime.onConnect.addListener(port => {
 /* Context Menu */
 
 browser.contextMenus.onClicked.addListener((info, tab) => {
-    if (info.menuItemId === 'do-inject-jyutping') {
-        browser.tabs.sendMessage(tab?.id || 0, { name: 'do-inject-jyutping' });
+    if (info.menuItemId === 'do-inject-jyutping' && tab?.id !== undefined) {
+        browser.tabs.sendMessage(tab.id, { name: 'do-inject-jyutping' }).catch(() => {});
+    }
+});
+
+/* Keyboard Shortcut */
+
+browser.commands.onCommand.addListener(async command => {
+    if (command === 'toggle-jyutping') {
+        const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+        if (tab?.id !== undefined) {
+            browser.tabs.sendMessage(tab.id, { name: 'toggle-jyutping' }).catch(() => {});
+        }
     }
 });
 

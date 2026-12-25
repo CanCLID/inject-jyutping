@@ -21,6 +21,14 @@
         "type": "module"
     },
     "permissions": ["contextMenus", "storage"],
+    "commands": {
+        "toggle-jyutping": {
+            "suggested_key": {
+                "default": "Alt+Shift+J"
+            },
+            "description": "__MSG_commandToggleJyutping__"
+        }
+    },
     "default_locale": "en",
     "action": {
         "default_icon": "icons/96.png",

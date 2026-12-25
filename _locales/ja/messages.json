@@ -19,5 +19,8 @@
     },
     "refreshPromptText": {
         "message": "変更を有効にするには、ページを再読み込みしてください。"
+    },
+    "commandToggleJyutping": {
+        "message": "粤拼の表示を切り替え"
     }
 }

@@ -19,5 +19,8 @@
     },
     "refreshPromptText": {
         "message": "Please refresh the page for the change to take effect."
+    },
+    "commandToggleJyutping": {
+        "message": "Toggle Jyutping display"
     }
 }
