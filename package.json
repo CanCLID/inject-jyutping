@@ -1,6 +1,6 @@
 {
     "name": "inject-jyutping",
-    "version": "0.5.1",
+    "version": "0.5.2",
     "description": "A browser extension that adds Cantonese pronunciation (Jyutping) on Chinese characters",
     "type": "module",
     "scripts": {
