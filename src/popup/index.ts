@@ -4,31 +4,88 @@ import './index.css';
 
 const i = browser.i18n.getMessage;
 
+const autoInjectRow = document.getElementById('auto-inject') as HTMLDivElement;
 const autoInjectNativeText = document.getElementById('auto-inject-native-text') as HTMLDivElement;
 const autoInjectCheckbox = document.getElementById('auto-inject-checkbox') as HTMLInputElement;
+const autoInjectRts = Array.from(autoInjectRow.querySelectorAll('rt'));
+
+const contourDisplayPanel = document.getElementById('contour-display') as HTMLDivElement;
 const contourDisplayNativeText = document.getElementById('contour-display-native-text') as HTMLDivElement;
-const contourDisplayCheckbox = document.getElementById('contour-display-checkbox') as HTMLInputElement;
+const tonePlainRadio = document.getElementById('tone-plain-radio') as HTMLInputElement;
+const toneContourRadio = document.getElementById('tone-contour-radio') as HTMLInputElement;
+const contourDisplayRts = Array.from(contourDisplayPanel.querySelectorAll('rt'));
+
+const refreshPrompt = document.getElementById('refresh-prompt') as HTMLDivElement;
 const refreshPromptText = document.getElementById('refresh-prompt-text') as HTMLParagraphElement;
+
+let initialEnabled = true;
+let initialContourEnabled = false;
+
+function syncPreview() {
+    const enabled = autoInjectCheckbox.checked;
+    const contourEnabled = toneContourRadio.checked;
+
+    autoInjectRow.dataset['active'] = String(enabled);
+    contourDisplayPanel.dataset['active'] = 'true';
+    contourDisplayPanel.dataset['contour'] = String(contourEnabled);
+
+    for (const rt of autoInjectRts) {
+        const nextText = contourEnabled ? rt.dataset['contour'] : rt.dataset['plain'];
+        if (nextText) {
+            rt.textContent = nextText;
+        }
+        rt.setAttribute('aria-hidden', String(!enabled));
+    }
+
+    for (const rt of contourDisplayRts) {
+        const nextText = contourEnabled ? rt.dataset['contour'] : rt.dataset['plain'];
+        if (nextText) {
+            rt.textContent = nextText;
+        }
+        rt.setAttribute('aria-hidden', 'false');
+    }
+}
+
+function syncRefreshNotice() {
+    const changed = autoInjectCheckbox.checked !== initialEnabled || toneContourRadio.checked !== initialContourEnabled;
+    refreshPrompt.dataset['visible'] = String(changed);
+}
 
 /* Initialize state */
 (async () => {
     document.documentElement.lang = i('langCode');
     autoInjectNativeText.textContent = i('popupCheckboxText');
     contourDisplayNativeText.textContent = i('popupContourCheckboxText');
+    refreshPromptText.textContent = i('refreshPromptText');
 
     const storage = await browser.storage.local.get(['enabled', 'contourEnabled']);
-    autoInjectCheckbox.checked = storage['enabled'] !== false;
-    contourDisplayCheckbox.checked = storage['contourEnabled'] === true;
+    initialEnabled = storage['enabled'] !== false;
+    initialContourEnabled = storage['contourEnabled'] === true;
+
+    autoInjectCheckbox.checked = initialEnabled;
+    tonePlainRadio.checked = !initialContourEnabled;
+    toneContourRadio.checked = initialContourEnabled;
+    syncPreview();
+
+    requestAnimationFrame(() => {
+        document.body.dataset['ready'] = 'true';
+    });
 })();
 
 /* Handle state change */
-autoInjectCheckbox.addEventListener('click', () => {
+autoInjectCheckbox.addEventListener('change', () => {
     browser.storage.local.set({ enabled: autoInjectCheckbox.checked });
-    refreshPromptText.textContent = i('refreshPromptText');
+    syncPreview();
+    syncRefreshNotice();
 });
 
-/* Contour handle state change */
-contourDisplayCheckbox.addEventListener('click', () => {
-    browser.storage.local.set({ contourEnabled: contourDisplayCheckbox.checked });
-    refreshPromptText.textContent = i('refreshPromptText');
-});
+for (const radio of [tonePlainRadio, toneContourRadio]) {
+    radio.addEventListener('change', () => {
+        if (!radio.checked) {
+            return;
+        }
+        browser.storage.local.set({ contourEnabled: toneContourRadio.checked });
+        syncPreview();
+        syncRefreshNotice();
+    });
+}

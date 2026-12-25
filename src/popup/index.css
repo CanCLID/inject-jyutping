@@ -1,130 +1,404 @@
 :root {
-    --text-color: #000;
-    --bg-color: #fff;
-    --slider-color: #8ac8f5; 
+    color-scheme: light dark;
+    --bg-color: #ffffff;
+    --sub-bg: #f5f8fb;
+    --sub-border: #e5ecf3;
+    --text-color: #16202a;
+    --muted-color: #526170;
+    --rt-color: #0b6fb8;
+    --track-off-bg: #d3dce5;
+    --track-off-hover: #c3cfdb;
+    --track-on-bg: #1592ec;
+    --track-on-hover: #0e81d4;
+    --seg-bg: #e4ebf2;
+    --seg-thumb-bg: #ffffff;
+    --seg-text-idle: #526170;
+    --seg-text-active: #0b6fb8;
+    --focus-ring: rgba(21, 146, 236, 0.35);
+    --notice-bg: #f1f7fd;
+    --notice-text: #0f4c81;
+    --notice-border: #d2e6f9;
+    --thumb-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --text-color: #dbdbdb;
-        --bg-color: #191919;
-        --slider-color: #3c4043;
+        --bg-color: #181c20;
+        --sub-bg: #20262c;
+        --sub-border: #2c353e;
+        --text-color: #e8eef4;
+        --muted-color: #9ba8b5;
+        --rt-color: #63b8ff;
+        --track-off-bg: #363f48;
+        --track-off-hover: #434e59;
+        --track-on-bg: #2699ee;
+        --track-on-hover: #3ca6f5;
+        --seg-bg: #13171b;
+        --seg-thumb-bg: #2c3640;
+        --seg-text-idle: #9ba8b5;
+        --seg-text-active: #7cc4ff;
+        --focus-ring: rgba(99, 184, 255, 0.4);
+        --notice-bg: #1c2836;
+        --notice-text: #9fd0fb;
+        --notice-border: #2c435b;
+        --thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
     }
 }
 
-body {
-    font-size: 16px;
-    color: var(--text-color);
-    background-color: var(--bg-color);
-    margin: 1em;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-#auto-inject,
-#contour-display {
+body {
+    margin: 0;
+    min-width: 292px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+#container {
+    padding: 14px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Primary control row: 自動注入 */
+.primary-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1em;
-    margin-bottom: 0.5em;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 0 4px;
 }
 
-#auto-inject-text,
-#contour-display-text {
-    white-space: nowrap;
-}
-
-/* Container for text alignment */
-#auto-inject-cantonese-text,
-#contour-display-cantonese-text {
+/* Secondary inset panel: 調形顯示 */
+.secondary-panel {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 11px 10px 12px;
+    background-color: var(--sub-bg);
+    border: 1px solid var(--sub-border);
+    border-radius: 10px;
+}
+
+.setting-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+}
+
+.cantonese-label {
+    display: flex;
+    align-items: flex-end;
+    line-height: 1.25;
+}
+
+.cantonese-label--primary {
+    gap: 0.2em;
+    font-size: 1.125rem;
     font-weight: 600;
 }
 
-/* Text alignment */
-ruby {
+.cantonese-label--secondary {
+    gap: 0.14em;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.cantonese-label > ruby {
     display: inline-flex;
     flex-direction: column-reverse;
     align-items: center;
-    min-width: 2.35em;
 }
 
-rt {
-    font-family: Segoe UI;
-    font-size: 0.74em;
+.cantonese-label--primary > ruby {
+    min-width: 2.02em;
+}
+
+.cantonese-label--secondary > ruby {
+    min-width: 2.05em;
+}
+
+.cantonese-label > ruby > rt {
+    font-family: inherit;
+    font-size: 0.72em;
+    font-weight: 500;
     font-variant: initial;
-    margin-left: 0.1em;
-    margin-right: 0.1em;
+    line-height: 1.25;
+    min-height: 1.25em;
+    letter-spacing: 0.01em;
     text-transform: initial;
+    color: var(--rt-color);
+    white-space: nowrap;
+    margin-bottom: 1px;
+    user-select: none;
+    opacity: 0;
+    transform: translateY(4px) scale(0.92);
+    transform-origin: center bottom;
 }
 
-#auto-inject-native-text,
-#contour-display-native-text {
-    font-size: 0.75em;
-    color: dimgrey;
-    text-indent: 1em;
+body[data-ready='true'] .cantonese-label > ruby > rt {
+    transition:
+        opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#refresh-prompt-text {
-    font-size: 0.75em;
-    color: red;
+.primary-row[data-active='true'] .cantonese-label > ruby > rt,
+.secondary-panel[data-active='true'] .cantonese-label > ruby > rt {
+    opacity: 1;
+    transform: translateY(0) scale(1);
 }
 
-/* Create a "toggle switch" (on/off button) with CSS.
- * Taken from https://www.w3schools.com/howto/howto_css_switch.asp
- */
+body[data-ready='true'] .primary-row[data-active='true'] .cantonese-label > ruby:nth-child(2) > rt {
+    transition-delay: 28ms;
+}
 
-/* The switch - the box around the slider */
-#auto-inject-switch,
-#contour-display-switch {
+body[data-ready='true'] .primary-row[data-active='true'] .cantonese-label > ruby:nth-child(3) > rt {
+    transition-delay: 56ms;
+}
+
+body[data-ready='true'] .primary-row[data-active='true'] .cantonese-label > ruby:nth-child(4) > rt {
+    transition-delay: 84ms;
+}
+
+.native-label {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--muted-color);
+    white-space: nowrap;
+    padding-left: 0.35em;
+}
+
+.native-label--secondary {
+    font-size: 0.72rem;
+    padding-left: 0.3em;
+}
+
+.native-label:empty {
+    display: none;
+}
+
+/* Primary toggle switch */
+.toggle-switch {
     position: relative;
-    display: inline-block;
-    width: 49px;
-    height: 28px;
-    margin-right: 0.5em;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
 }
 
-/* Hide default HTML checkbox */
-#auto-inject-checkbox,
-#contour-display-checkbox {
+.toggle-input {
+    position: absolute;
     opacity: 0;
     width: 0;
     height: 0;
+    margin: 0;
 }
 
-/* The slider */
-#auto-inject-slider,
-#contour-display-slider {
-    position: absolute;
-    cursor: pointer;
-    inset: 0;
-    background-color: var(--slider-color);
-    border-radius: 28px;
+.toggle-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--track-off-bg);
+    border-radius: 999px;
 }
 
-#auto-inject-slider:before,
-#contour-display-slider:before {
-    position: absolute;
+.toggle-track::before {
     content: '';
-    width: 20px;
-    height: 20px;
-    left: 4px;
-    bottom: 4px;
-    background-color: white;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background-color: #ffffff;
     border-radius: 50%;
-    transition: 0.3s cubic-bezier(0.18, 0.89, 0.35, 1.15) all;
+    box-shadow: var(--thumb-shadow);
 }
 
-#auto-inject-checkbox:checked + #auto-inject-slider,
-#contour-display-checkbox:checked + #contour-display-slider {
-    background-color: #1592ec;
+body[data-ready='true'] .toggle-track {
+    transition: background-color 180ms ease;
 }
 
-#auto-inject-checkbox:focus + #auto-inject-slider,
-#contour-display-checkbox:focus + #contour-display-slider {
-    box-shadow: 0 0 1px #1592ec;
+body[data-ready='true'] .toggle-track::before {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#auto-inject-checkbox:checked + #auto-inject-slider:before,
-#contour-display-checkbox:checked + #contour-display-slider:before {
+.toggle-switch:hover .toggle-track {
+    background-color: var(--track-off-hover);
+}
+
+.toggle-input:checked + .toggle-track {
+    background-color: var(--track-on-bg);
+}
+
+.toggle-switch:hover .toggle-input:checked + .toggle-track {
+    background-color: var(--track-on-hover);
+}
+
+.toggle-input:focus-visible + .toggle-track {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.toggle-input:checked + .toggle-track::before {
     transform: translateX(20px);
+}
+
+.toggle-switch:active .toggle-track::before {
+    transform: scale(0.94);
+}
+
+.toggle-switch:active .toggle-input:checked + .toggle-track::before {
+    transform: translateX(20px) scale(0.94);
+}
+
+/* Secondary segmented control: zi6 | ziˍ₆ */
+.segmented-control {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex-shrink: 0;
+    width: 90px;
+    padding: 3px;
+    background-color: var(--seg-bg);
+    border-radius: 8px;
+    user-select: none;
+}
+
+.segmented-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    background-color: var(--seg-thumb-bg);
+    border-radius: 6px;
+    box-shadow: var(--thumb-shadow);
+    transform: translateX(0);
+    pointer-events: none;
+}
+
+.secondary-panel[data-contour='true'] .segmented-thumb {
+    transform: translateX(100%);
+}
+
+body[data-ready='true'] .segmented-thumb {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.segmented-option {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--seg-text-idle);
+    cursor: pointer;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+body[data-ready='true'] .segmented-option {
+    transition: color 160ms ease;
+}
+
+.segmented-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+.segmented-input:checked + span {
+    color: var(--seg-text-active);
+}
+
+.segmented-option:has(.segmented-input:focus-visible) {
+    box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.segmented-option:hover:not(:has(.segmented-input:checked)) {
+    color: var(--text-color);
+}
+
+/* Refresh notice */
+.refresh-notice {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: -12px;
+}
+
+body[data-ready='true'] .refresh-notice {
+    transition:
+        grid-template-rows 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 180ms ease,
+        margin-top 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.refresh-notice[data-visible='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 0;
+}
+
+.refresh-notice-inner {
+    overflow: hidden;
+}
+
+.refresh-notice-box {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background-color: var(--notice-bg);
+    border: 1px solid var(--notice-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#refresh-prompt-cantonese-text {
+    margin: 0;
+    color: var(--notice-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+#refresh-prompt-text {
+    margin: 0;
+    color: var(--notice-text);
+    opacity: 0.86;
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+#refresh-prompt-text:empty {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-ready='true'] .cantonese-label > ruby > rt,
+    body[data-ready='true'] .toggle-track,
+    body[data-ready='true'] .toggle-track::before,
+    body[data-ready='true'] .segmented-thumb,
+    body[data-ready='true'] .segmented-option,
+    body[data-ready='true'] .refresh-notice {
+        transition: none;
+    }
 }
