@@ -26,6 +26,9 @@
     "refreshPromptText": {
         "message": "変更を有効にするには、ページを再読み込みしてください。"
     },
+    "refreshButtonText": {
+        "message": "再読み込み"
+    },
     "commandToggleJyutping": {
         "message": "粤拼の表示を切り替え"
     }

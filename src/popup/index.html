@@ -159,11 +159,31 @@
                 </div>
             </div>
 
-            <div class="refresh-notice" id="refresh-prompt" role="status" aria-live="polite" data-visible="false">
+            <div class="refresh-notice" id="refresh-prompt" role="status" aria-live="polite" aria-hidden="true" data-visible="false">
                 <div class="refresh-notice-inner">
                     <div class="refresh-notice-box">
-                        <p lang="yue" id="refresh-prompt-cantonese-text">刷新頁面先會生效</p>
-                        <p id="refresh-prompt-text"></p>
+                        <div class="refresh-notice-copy">
+                            <p lang="yue" id="refresh-prompt-cantonese-text">刷新頁面先會生效</p>
+                            <p id="refresh-prompt-text"></p>
+                        </div>
+                        <button type="button" class="refresh-button" id="refresh-button" tabindex="-1">
+                            <svg
+                                class="refresh-button-icon"
+                                viewBox="0 0 16 16"
+                                width="13"
+                                height="13"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.62" />
+                                <path d="M13.5 2.75v2.75h-2.75" />
+                            </svg>
+                            <span id="refresh-button-text">刷新</span>
+                        </button>
                     </div>
                 </div>
             </div>

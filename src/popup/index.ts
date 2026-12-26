@@ -43,6 +43,8 @@ const colorModeRts = Array.from(colorModePanel.querySelectorAll('rt'));
 
 const refreshPrompt = document.getElementById('refresh-prompt') as HTMLDivElement;
 const refreshPromptText = document.getElementById('refresh-prompt-text') as HTMLParagraphElement;
+const refreshButton = document.getElementById('refresh-button') as HTMLButtonElement;
+const refreshButtonText = document.getElementById('refresh-button-text') as HTMLSpanElement;
 
 let initialEnabled = true;
 let initialContourEnabled = false;
@@ -131,6 +133,8 @@ function syncPreview() {
 function syncRefreshNotice() {
     const changed = autoInjectCheckbox.checked !== initialEnabled || toneContourRadio.checked !== initialContourEnabled;
     refreshPrompt.dataset['visible'] = String(changed);
+    refreshPrompt.setAttribute('aria-hidden', String(!changed));
+    refreshButton.tabIndex = changed ? 0 : -1;
 }
 
 /* Initialize state */
@@ -141,6 +145,7 @@ function syncRefreshNotice() {
     rubySizeNativeText.textContent = i('popupRubySizeText');
     colorModeNativeText.textContent = i('popupColorModeText');
     refreshPromptText.textContent = i('refreshPromptText');
+    refreshButtonText.textContent = i('refreshButtonText') || '刷新';
 
     const storage = await browser.storage.local.get(['enabled', 'contourEnabled', 'rubySize', 'colorEnabled']);
     initialEnabled = storage['enabled'] !== false;
@@ -200,3 +205,18 @@ for (const radio of [colorOffRadio, colorOnRadio]) {
         syncPreview();
     });
 }
+
+refreshButton.addEventListener('click', async () => {
+    try {
+        const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+        if (tab?.id !== undefined) {
+            await browser.tabs.reload(tab.id);
+        }
+    } catch {
+        // Ignore tabs that cannot be reloaded (e.g., restricted browser pages).
+    }
+    initialEnabled = autoInjectCheckbox.checked;
+    initialContourEnabled = toneContourRadio.checked;
+    syncRefreshNotice();
+    window.close();
+});

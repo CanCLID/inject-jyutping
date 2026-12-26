@@ -26,6 +26,9 @@
     "refreshPromptText": {
         "message": "请刷新页面使更改生效。"
     },
+    "refreshButtonText": {
+        "message": "刷新"
+    },
     "commandToggleJyutping": {
         "message": "开关粤拼显示"
     }

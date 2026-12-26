@@ -26,6 +26,9 @@
     "refreshPromptText": {
         "message": ""
     },
+    "refreshButtonText": {
+        "message": "刷新"
+    },
     "commandToggleJyutping": {
         "message": "開關粵拼顯示"
     }

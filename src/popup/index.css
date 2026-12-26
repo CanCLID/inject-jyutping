@@ -22,6 +22,8 @@
     --notice-bg: #f1f7fd;
     --notice-text: #0f4c81;
     --notice-border: #d2e6f9;
+    --refresh-btn-bg: #0b6fb8;
+    --refresh-btn-hover: #095d9c;
     --thumb-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
 }
 
@@ -49,6 +51,8 @@
         --notice-bg: #1c2836;
         --notice-text: #9fd0fb;
         --notice-border: #2c435b;
+        --refresh-btn-bg: #0e76cc;
+        --refresh-btn-hover: #1b87e0;
         --thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
     }
 }
@@ -429,13 +433,65 @@ body[data-ready='true'] .refresh-notice {
 }
 
 .refresh-notice-box {
-    padding: 8px 10px;
+    padding: 8px 10px 8px 12px;
     border-radius: 8px;
     background-color: var(--notice-bg);
     border: 1px solid var(--notice-border);
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.refresh-notice-copy {
+    display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--refresh-btn-bg);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+body[data-ready='true'] .refresh-button {
+    transition:
+        background-color 150ms ease,
+        transform 120ms ease;
+}
+
+.refresh-button:hover {
+    background-color: var(--refresh-btn-hover);
+}
+
+.refresh-button:active {
+    transform: scale(0.96);
+}
+
+.refresh-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.refresh-button-icon {
+    flex-shrink: 0;
 }
 
 #refresh-prompt-cantonese-text {
@@ -464,7 +520,8 @@ body[data-ready='true'] .refresh-notice {
     body[data-ready='true'] .toggle-track::before,
     body[data-ready='true'] .segmented-thumb,
     body[data-ready='true'] .segmented-option,
-    body[data-ready='true'] .refresh-notice {
+    body[data-ready='true'] .refresh-notice,
+    body[data-ready='true'] .refresh-button {
         transition: none;
     }
 }

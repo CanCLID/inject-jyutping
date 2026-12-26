@@ -26,6 +26,9 @@
     "refreshPromptText": {
         "message": "변경사항을 적용하려면 페이지를 다시 로드하세요."
     },
+    "refreshButtonText": {
+        "message": "다시 로드"
+    },
     "commandToggleJyutping": {
         "message": "월병(粵拼) 표시 전환"
     }
