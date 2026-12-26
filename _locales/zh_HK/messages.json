@@ -6,7 +6,7 @@
         "message": "注入粵拼 Inject Jyutping"
     },
     "extensionDescription": {
-        "message": "為漢字標註粵語發音（粵拼）。"
+        "message": "自動為網頁漢字標註粵拼，支援聲韻分色、調形顯示、三段大細調節同乾淨複製貼上，完全離線運作。"
     },
     "contextMenuItemDoInjectJyutping": {
         "message": "注入粵拼"

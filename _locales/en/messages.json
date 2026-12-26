@@ -6,7 +6,7 @@
         "message": "注入粵拼 Inject Jyutping"
     },
     "extensionDescription": {
-        "message": "Add Cantonese pronunciation (Jyutping) on Chinese characters."
+        "message": "自動為網頁漢字標註粵拼｜Add color-coded Cantonese Jyutping & tone contours to webpages. 100% offline, clean copy-paste."
     },
     "contextMenuItemDoInjectJyutping": {
         "message": "Inject Jyutping"
