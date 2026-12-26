@@ -1,0 +1,37 @@
+幫網頁漢字自動加粵拼，學習粵語拼音同粵語嘅強大工具。
+
+主要功能：
+• 語境詞彙標音：內置 rime-cantonese 詞庫，根據語境自動揀啱讀音。
+• 聲韻調分色（預設開啓可以關閉）：用清晰易睇、色覺友善嘅配色分開聲母（靛紫）、韻母（青綠）、陰調 1–3（琥珀橙）同陽調 4–6（緋紅），自動適應淺色、深色同彩色橫幅背景。
+• 調形視覺顯示：可以喺數字聲調（zi6）同調形符號（ziˍ₆）之間自由切換，一眼睇清粵語六個聲調嘅高低走勢。
+• 三段大細即時調節：提供「細／中／大」三級粵拼大細，一撳即刻生效唔使刷新頁面，仲會保留網頁原本嘅字體同整齊排版。
+• 複製貼上唔帶粵拼：粵拼標註唔會干擾選字同複製，複製網頁段落出嚟依然係乾乾淨淨嘅漢字。
+• 快捷鍵：撳 Alt + Shift + J（可以喺瀏覽器擴充功能快捷鍵度自訂）隨時開關注入。
+• 選定文字注入：淨係想標部份文字？選定文字之後右鍵選單揀注入粵拼，單獨幫指定文字標粵拼。
+• 完全離線、保障私隱：所有轉換全部喺本機完成，唔會收集或者傳送任何瀏覽內容去外部伺服器。
+
+本程式開源喺 GitHub: https://github.com/CanCLID/inject-jyutping
+有任何意見反饋歡迎發郵件到 support@jyutping.org
+粵拼標準參考：https://jyutping.org/
+
+注意：自從 2021 年開始，Google Docs 改用基於 canvas 嘅渲染方式，呢個改動導致咗本程式無法獲取 Google Docs 入面嘅文本，所以冇辦法繼續同 Google Docs 入面嘅漢字標註粵拼，對此我哋都無能為力。詳情請見：https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html
+
+───
+
+Automatically adds Jyutping to Chinese characters on webpages — a powerful tool for learning Jyutping and Cantonese.
+
+Key Features:
+• Context-Aware Word Pronunciation: Powered by the built-in rime-cantonese lexicon to automatically select the right pronunciation in context.
+• Color-Coded Phonetics (Default ON, Can Be Turned Off): Distinguishes initials (indigo-violet), finals (teal), upper tones 1–3 (amber), and lower tones 4–6 (crimson) with a clear, color-blind-friendly palette that automatically adapts to light themes, dark modes, and colored banners.
+• Visual Tone Contours: Freely switch between numeric tones (zi6) and tone contour marks (ziˍ₆) to see the pitch contours of Cantonese's six tones at a glance.
+• Live 3-Step Sizing: Choose from Small / Medium / Large (細 / 中 / 大) annotation sizes with instant effect and no page reload, while preserving the webpage's original typeface and clean layout.
+• Clean Copy & Paste: Annotations never interfere with text selection or copying — copied paragraphs remain pure Chinese characters.
+• Keyboard Shortcut: Press Alt + Shift + J (customizable in browser extension shortcut settings) to toggle Jyutping anytime.
+• Annotate Selected Text: Only want to annotate part of a page? Highlight the text and choose Inject Jyutping from the right-click menu to annotate just your selection.
+• 100% Offline & Private: All conversion happens locally on your device — no browsing content is ever collected or sent to external servers.
+
+Open Source on GitHub: https://github.com/CanCLID/inject-jyutping
+Feedback & Support: support@jyutping.org
+Jyutping Standard Reference: https://jyutping.org/
+
+Note: Since 2021, Google Docs switched to canvas-based rendering, which prevents this extension from accessing text inside Google Docs. As a result, we are unable to annotate Chinese characters in Google Docs, and this limitation is beyond our control. Details: https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html

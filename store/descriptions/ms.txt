@@ -1,0 +1,37 @@
+幫網頁漢字自動加粵拼，學習粵語拼音同粵語嘅強大工具。
+
+主要功能：
+• 語境詞彙標音：內置 rime-cantonese 詞庫，根據語境自動揀啱讀音。
+• 聲韻調分色（預設開啓可以關閉）：用清晰易睇、色覺友善嘅配色分開聲母（靛紫）、韻母（青綠）、陰調 1–3（琥珀橙）同陽調 4–6（緋紅），自動適應淺色、深色同彩色橫幅背景。
+• 調形視覺顯示：可以喺數字聲調（zi6）同調形符號（ziˍ₆）之間自由切換，一眼睇清粵語六個聲調嘅高低走勢。
+• 三段大細即時調節：提供「細／中／大」三級粵拼大細，一撳即刻生效唔使刷新頁面，仲會保留網頁原本嘅字體同整齊排版。
+• 複製貼上唔帶粵拼：粵拼標註唔會干擾選字同複製，複製網頁段落出嚟依然係乾乾淨淨嘅漢字。
+• 快捷鍵：撳 Alt + Shift + J（可以喺瀏覽器擴充功能快捷鍵度自訂）隨時開關注入。
+• 選定文字注入：淨係想標部份文字？選定文字之後右鍵選單揀注入粵拼，單獨幫指定文字標粵拼。
+• 完全離線、保障私隱：所有轉換全部喺本機完成，唔會收集或者傳送任何瀏覽內容去外部伺服器。
+
+本程式開源喺 GitHub: https://github.com/CanCLID/inject-jyutping
+有任何意見反饋歡迎發郵件到 support@jyutping.org
+粵拼標準參考：https://jyutping.org/
+
+注意：自從 2021 年開始，Google Docs 改用基於 canvas 嘅渲染方式，呢個改動導致咗本程式無法獲取 Google Docs 入面嘅文本，所以冇辦法繼續同 Google Docs 入面嘅漢字標註粵拼，對此我哋都無能為力。詳情請見：https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html
+
+───
+
+Menambah Jyutping secara automatik pada aksara Cina di halaman web — alat yang hebat untuk mempelajari Jyutping dan bahasa Kantonis.
+
+Ciri Utama:
+• Sebutan Kosa Kata Mengikut Konteks: Dilengkapi leksikon rime-cantonese terbina dalam yang memilih sebutan tepat secara automatik mengikut konteks.
+• Warna Mengikut Bunyi (Aktif Secara Lalai, Boleh Dimatikan): Menggunakan palet jelas dan mesra buta warna untuk membezakan konsonan awal (ungu nila), rima (hijau kebiruan), nada tinggi 1–3 (kuning ambar) dan nada rendah 4–6 (merah tua), dengan penyesuaian automatik untuk latar belakang cerah, gelap dan sepanduk berwarna.
+• Paparan Kontur Nada: Tukar secara bebas antara nada bernombor (zi6) dan simbol kontur nada (ziˍ₆) untuk melihat aliran tinggi-rendah enam nada Kantonis sekali imbas.
+• Pelarasan 3 Saiz Secara Langsung: Menyediakan tiga tahap saiz Jyutping — Kecil / Sederhana / Besar (細 / 中 / 大) — berkuat kuasa serta-merta tanpa muat semula halaman, sambil mengekalkan fon asal dan susun atur kemas halaman web.
+• Salin & Tampal Tanpa Jyutping: Anotasi Jyutping tidak mengganggu pemilihan atau penyalinan teks — perenggan yang disalin kekal sebagai aksara Cina tulen.
+• Kekunci Pintas: Tekan Alt + Shift + J (boleh disesuaikan dalam tetapan pintasan sambungan pelayar) untuk menghidupkan atau mematikan paparan bila-bila masa.
+• Sisip Teks Terpilih: Hanya mahu menanda sebahagian teks? Serlahkan teks yang diingini, kemudian klik kanan dan pilih Sisip Jyutping untuk menanda bahagian tersebut sahaja.
+• 100% Luar Talian & Melindungi Privasi: Semua penukaran dijalankan sepenuhnya secara setempat pada peranti anda tanpa mengumpul atau menghantar sebarang data pelayaran ke pelayan luar.
+
+Sumber Terbuka di GitHub: https://github.com/CanCLID/inject-jyutping
+Maklum Balas & Sokongan: support@jyutping.org
+Rujukan Piawaian Jyutping: https://jyutping.org/
+
+Nota: Sejak tahun 2021, Google Docs telah beralih kepada pemaparan berasaskan canvas, yang menghalang sambungan ini daripada mengakses teks di dalam Google Docs. Oleh itu, kami tidak dapat lagi menyisipkan Jyutping pada aksara Cina dalam Google Docs, dan hal ini di luar kawalan kami. Butiran lanjut: https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html

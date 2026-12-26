@@ -1,0 +1,37 @@
+幫網頁漢字自動加粵拼，學習粵語拼音同粵語嘅強大工具。
+
+主要功能：
+• 語境詞彙標音：內置 rime-cantonese 詞庫，根據語境自動揀啱讀音。
+• 聲韻調分色（預設開啓可以關閉）：用清晰易睇、色覺友善嘅配色分開聲母（靛紫）、韻母（青綠）、陰調 1–3（琥珀橙）同陽調 4–6（緋紅），自動適應淺色、深色同彩色橫幅背景。
+• 調形視覺顯示：可以喺數字聲調（zi6）同調形符號（ziˍ₆）之間自由切換，一眼睇清粵語六個聲調嘅高低走勢。
+• 三段大細即時調節：提供「細／中／大」三級粵拼大細，一撳即刻生效唔使刷新頁面，仲會保留網頁原本嘅字體同整齊排版。
+• 複製貼上唔帶粵拼：粵拼標註唔會干擾選字同複製，複製網頁段落出嚟依然係乾乾淨淨嘅漢字。
+• 快捷鍵：撳 Alt + Shift + J（可以喺瀏覽器擴充功能快捷鍵度自訂）隨時開關注入。
+• 選定文字注入：淨係想標部份文字？選定文字之後右鍵選單揀注入粵拼，單獨幫指定文字標粵拼。
+• 完全離線、保障私隱：所有轉換全部喺本機完成，唔會收集或者傳送任何瀏覽內容去外部伺服器。
+
+本程式開源喺 GitHub: https://github.com/CanCLID/inject-jyutping
+有任何意見反饋歡迎發郵件到 support@jyutping.org
+粵拼標準參考：https://jyutping.org/
+
+注意：自從 2021 年開始，Google Docs 改用基於 canvas 嘅渲染方式，呢個改動導致咗本程式無法獲取 Google Docs 入面嘅文本，所以冇辦法繼續同 Google Docs 入面嘅漢字標註粵拼，對此我哋都無能為力。詳情請見：https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html
+
+───
+
+Tự động thêm Việt bính (Jyutping) lên chữ Hán trên trang web — công cụ mạnh mẽ để học Việt bính và tiếng Quảng Đông.
+
+Tính năng chính:
+• Chú âm từ vựng theo ngữ cảnh: Tích hợp sẵn từ điển rime-cantonese, tự động chọn cách đọc chính xác theo ngữ cảnh.
+• Phân màu âm vị (mặc định bật, có thể tắt): Bảng màu rõ ràng, thân thiện với người mù màu giúp tách biệt âm đầu (tím chàm), vần (xanh ngọc), thanh âm 1–3 (cam hổ phách) và thanh dương 4–6 (đỏ thẫm), tự động thích ứng với nền sáng, nền tối và biểu ngữ màu.
+• Hiển thị nét thanh điệu: Chuyển đổi tự do giữa thanh điệu bằng số (zi6) và ký hiệu nét thanh (ziˍ₆) để nhìn rõ đường nét cao thấp của 6 thanh tiếng Quảng Đông chỉ trong nháy mắt.
+• Tùy chỉnh 3 cỡ chữ tức thì: Cung cấp 3 mức cỡ chữ Việt bính Nhỏ / Vừa / Lớn (細 / 中 / 大), bấm là có hiệu lực ngay không cần tải lại trang, đồng thời giữ nguyên phông chữ gốc và bố cục gọn gàng của trang web.
+• Sao chép không dính Việt bính: Chú âm không cản trở việc bôi đen hay sao chép — đoạn văn sao chép ra vẫn là chữ Hán thuần túy sạch sẽ.
+• Phím tắt: Nhấn Alt + Shift + J bất cứ lúc nào (có thể tùy chỉnh trong cài đặt phím tắt tiện ích của trình duyệt) để bật/tắt chú âm.
+• Chú âm đoạn văn bản đã chọn: Chỉ muốn chú âm một phần? Bôi đen đoạn chữ cần xem rồi nhấp chuột phải chọn Chú âm Việt bính để chú âm riêng cho phần đã chọn.
+• 100% ngoại tuyến & bảo vệ quyền riêng tư: Mọi quá trình chuyển đổi diễn ra hoàn toàn trên máy của bạn, không thu thập hay gửi bất kỳ nội dung duyệt web nào ra máy chủ bên ngoài.
+
+Mã nguồn mở trên GitHub: https://github.com/CanCLID/inject-jyutping
+Góp ý & hỗ trợ qua email: support@jyutping.org
+Tham khảo chuẩn Jyutping: https://jyutping.org/
+
+Lưu ý: Từ năm 2021, Google Docs đã chuyển sang cơ chế hiển thị dựa trên canvas, khiến tiện ích này không thể lấy được văn bản bên trong Google Docs. Vì vậy chúng tôi không thể tiếp tục chú âm Việt bính cho chữ Hán trong Google Docs — rất mong bạn thông cảm cho giới hạn kỹ thuật này. Chi tiết: https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html
