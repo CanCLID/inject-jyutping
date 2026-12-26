@@ -6,7 +6,7 @@
         "message": "注入粵拼 Inject Jyutping"
     },
     "extensionDescription": {
-        "message": "自動為網頁漢字標註粵拼｜Add color-coded Cantonese Jyutping & tone contours to webpages. 100% offline, clean copy-paste."
+        "message": "幫網頁漢字自動加粵拼，學習粵語拼音同粵語嘅強大工具。｜Auto-annotate Chinese webpages with Jyutping — a powerful tool to learn Cantonese."
     },
     "contextMenuItemDoInjectJyutping": {
         "message": "Inject Jyutping"

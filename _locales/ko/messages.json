@@ -6,7 +6,7 @@
         "message": "注入粵拼 월병(粵拼)을 주입"
     },
     "extensionDescription": {
-        "message": "自動為網頁漢字標註粵拼｜웹페이지 한자에 색상·조형 지원 광동어 월병(粵拼)을 자동 표기합니다. 100% 오프라인."
+        "message": "幫網頁漢字自動加粵拼，學習粵語拼音同粵語嘅強大工具。｜웹페이지 한자에 월병(粵拼)을 자동 표기하는 강력한 광동어 학습 도구."
     },
     "contextMenuItemDoInjectJyutping": {
         "message": "월병(粵拼)을 주입"

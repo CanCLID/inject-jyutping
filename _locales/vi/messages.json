@@ -6,7 +6,7 @@
         "message": "注入粵拼 Chú âm Việt bính (Jyutping)"
     },
     "extensionDescription": {
-        "message": "自動為網頁漢字標註粵拼｜Tự động chú âm Quảng Đông (Jyutping) phân màu & nét thanh trên trang web. 100% ngoại tuyến."
+        "message": "幫網頁漢字自動加粵拼，學習粵語拼音同粵語嘅強大工具。｜Tự động thêm Việt bính (Jyutping) lên chữ Hán trên web — công cụ học tiếng Quảng Đông."
     },
     "contextMenuItemDoInjectJyutping": {
         "message": "Chú âm Việt bính (Jyutping)"

@@ -6,7 +6,7 @@
         "message": "注入粵拼 粤拼を注入"
     },
     "extensionDescription": {
-        "message": "自動為網頁漢字標註粵拼｜Webページの漢字に色分け・調形対応の広東語ピンイン（粤拼）を自動表示。完全オフライン。"
+        "message": "幫網頁漢字自動加粵拼，學習粵語拼音同粵語嘅強大工具。｜Webページの漢字に粤拼を自動付与。広東語と粤拼を学ぶための強力なツール。"
     },
     "contextMenuItemDoInjectJyutping": {
         "message": "粤拼を注入"
