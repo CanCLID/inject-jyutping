@@ -1,8 +1,18 @@
-/* Reserve vertical space inside the ruby itself so annotations never crowd
-   into the neighbouring line, even on pages with a tight line-height.
-   This does not touch the host page's own line-height. */
+/* Preserve a replaced TextNode as a single flex/grid/box item so nowrap flex
+   containers, gap, flex-direction: column, and grid tracks never shatter text
+   into one item per character. */
+span.inject-jyutping-group {
+    min-width: 0;
+}
+
+/* Scale annotation size optically (compact on prose, capped on large headings,
+   legible on small labels) and reserve matching vertical room inside the ruby
+   itself without mutating the host page's own block line-height. */
 ruby.inject-jyutping {
-    line-height: 1.9;
+    --inject-jyutping-rt-size: clamp(0.5rem, 0.52em, 0.84rem);
+    ruby-align: center;
+    ruby-position: over;
+    line-height: calc(1em + 2.05 * var(--inject-jyutping-rt-size));
 }
 
 /* When the annotations are hidden, let the host line-height apply again. */
@@ -10,14 +20,34 @@ html.inject-jyutping-hidden ruby.inject-jyutping {
     line-height: inherit;
 }
 
-/* Keep annotations compact so they neither collide with each other nor
-   stretch paragraphs wider than the original text. */
+/* Use condensed Latin metrics, regular weight, crisp inter-syllable padding,
+   and softened contrast so Jyutping stays scannable without stretching
+   paragraphs wider or crowding against the Chinese base text. */
 ruby.inject-jyutping > rt {
-    font-size: 0.55em;
-    line-height: 1.25;
-    font-variant: initial;
-    text-transform: initial;
-    letter-spacing: initial;
+    font-family:
+        'SF Pro Condensed',
+        'Avenir Next Condensed',
+        'Bahnschrift Condensed',
+        'Roboto Condensed',
+        'Arial Narrow',
+        'Liberation Sans Narrow',
+        'Nimbus Sans Narrow',
+        ui-sans-serif,
+        system-ui,
+        sans-serif;
+    font-stretch: condensed;
+    font-size: var(--inject-jyutping-rt-size);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.15;
+    font-variant: normal;
+    text-transform: none;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    padding-inline: 0.18em;
+    padding-bottom: 0.1em;
+    color: color-mix(in srgb, currentColor 82%, transparent);
+    user-select: none;
 }
 
 ruby.inject-jyutping > rt::after {

@@ -44,6 +44,8 @@ function makeRuby(ch: string, pronunciation: string): Element {
 }
 
 const IGNORED_SELECTOR = 'ruby, option, textarea, script, style, noscript, title, svg';
+const STRUCTURAL_PARENT_DISPLAY_RE = /(?:^|-)flex$|(?:^|-)grid$|(?:^|-)box$/;
+const JYUTPING_FONT_RE = /jyutping/i;
 
 function isIgnoredElement(element: Element | null): boolean {
     if (!element) {
@@ -53,6 +55,31 @@ function isIgnoredElement(element: Element | null): boolean {
         return true;
     }
     return element instanceof HTMLElement && element.isContentEditable;
+}
+
+function hasJyutpingFont(element: Element | null): boolean {
+    if (!element) {
+        return false;
+    }
+    return JYUTPING_FONT_RE.test(getComputedStyle(element).fontFamily);
+}
+
+/**
+ * Check whether replacing a direct TextNode child of `element` with multiple
+ * sibling <ruby> elements would shatter a flex, grid, or webkit-box layout
+ * (causing nowrap overflow, unintended per-character gaps, or column stacking).
+ */
+function needsGroupWrapper(element: Element | null): boolean {
+    let cur = element;
+    while (cur) {
+        const display = getComputedStyle(cur).display;
+        if (display === 'contents') {
+            cur = cur.parentElement;
+            continue;
+        }
+        return STRUCTURAL_PARENT_DISPLAY_RE.test(display);
+    }
+    return false;
 }
 
 function getClosestLang(element: Element | null): string {
@@ -116,25 +143,41 @@ async function convertText(node: Node) {
     if (!text || pendingNodes.get(node) === text) {
         return;
     }
+    const initialParent = node.parentElement;
+    if (isIgnoredElement(initialParent) || hasJyutpingFont(initialParent)) {
+        return;
+    }
+    // Read layout display before awaiting so initial-pass reads batch without layout thrashing.
+    const initialNeedsWrap = needsGroupWrapper(initialParent);
+
     pendingNodes.set(node, text);
     try {
         const conversionResults = await mm.sendMessage('convert', text);
         if (pendingNodes.get(node) !== text || !node.isConnected || node.nodeValue !== text) {
             return;
         }
-        if (isIgnoredElement(node.parentElement)) {
+        const currentParent = node.parentElement;
+        if (isIgnoredElement(currentParent) || (currentParent !== initialParent && hasJyutpingFont(currentParent))) {
             return;
         }
-        const newNodes = document.createDocumentFragment();
+        const wrapInGroup = currentParent === initialParent ? initialNeedsWrap : needsGroupWrapper(currentParent);
+        let container: DocumentFragment | HTMLSpanElement;
+        if (wrapInGroup) {
+            const group = document.createElement('span');
+            group.classList.add('inject-jyutping-group');
+            container = group;
+        } else {
+            container = document.createDocumentFragment();
+        }
         for (const [k, v] of conversionResults) {
             if (v === null) {
-                newNodes.appendChild(document.createTextNode(k));
+                container.appendChild(document.createTextNode(k));
             } else {
                 const processedV = contourEnabled ? v.replace(regex, digit => toneReplacements[digit]) : v;
-                newNodes.appendChild(makeRuby(k, processedV));
+                container.appendChild(makeRuby(k, processedV));
             }
         }
-        node.parentNode?.replaceChild(newNodes, node);
+        node.parentNode?.replaceChild(container, node);
     } finally {
         if (pendingNodes.get(node) === text) {
             pendingNodes.delete(node);
