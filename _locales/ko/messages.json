@@ -20,15 +20,6 @@
     "popupRubySizeText": {
         "message": "발음 크기"
     },
-    "rubySizeSmall": {
-        "message": "소"
-    },
-    "rubySizeMedium": {
-        "message": "중"
-    },
-    "rubySizeLarge": {
-        "message": "대"
-    },
     "refreshPromptText": {
         "message": "변경사항을 적용하려면 페이지를 다시 로드하세요."
     },

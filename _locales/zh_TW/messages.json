@@ -20,15 +20,6 @@
     "popupRubySizeText": {
         "message": ""
     },
-    "rubySizeSmall": {
-        "message": "小"
-    },
-    "rubySizeMedium": {
-        "message": "中"
-    },
-    "rubySizeLarge": {
-        "message": "大"
-    },
     "refreshPromptText": {
         "message": "請重新載入頁面以使變更生效。"
     },

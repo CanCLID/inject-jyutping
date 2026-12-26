@@ -22,9 +22,6 @@ const rubySizeNativeText = document.getElementById('ruby-size-native-text') as H
 const sizeSmRadio = document.getElementById('size-sm-radio') as HTMLInputElement;
 const sizeMdRadio = document.getElementById('size-md-radio') as HTMLInputElement;
 const sizeLgRadio = document.getElementById('size-lg-radio') as HTMLInputElement;
-const sizeSmLabel = document.getElementById('size-sm-label') as HTMLSpanElement;
-const sizeMdLabel = document.getElementById('size-md-label') as HTMLSpanElement;
-const sizeLgLabel = document.getElementById('size-lg-label') as HTMLSpanElement;
 const rubySizeRts = Array.from(rubySizePanel.querySelectorAll('rt'));
 
 const refreshPrompt = document.getElementById('refresh-prompt') as HTMLDivElement;
@@ -86,9 +83,6 @@ function syncRefreshNotice() {
     autoInjectNativeText.textContent = i('popupCheckboxText');
     contourDisplayNativeText.textContent = i('popupContourCheckboxText');
     rubySizeNativeText.textContent = i('popupRubySizeText');
-    sizeSmLabel.textContent = i('rubySizeSmall') || '細';
-    sizeMdLabel.textContent = i('rubySizeMedium') || '中';
-    sizeLgLabel.textContent = i('rubySizeLarge') || '大';
     refreshPromptText.textContent = i('refreshPromptText');
 
     const storage = await browser.storage.local.get(['enabled', 'contourEnabled', 'rubySize']);
