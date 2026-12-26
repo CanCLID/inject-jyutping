@@ -35,3 +35,6 @@ Plain-text store descriptions ready to copy-paste directly into store dashboards
 - `06-weibo.png` — Weibo feed (Simplified Chinese)
 - `07-selection-inject-zhihu.png` — Right-click selection-only injection (Zhihu)
 - `08-selection-inject-yue.png` — Right-click selection-only injection (`jyutping.org`)
+- `09-spotify.png` — Spotify dark mode + crimson banner Cantopop lyrics
+- `10-netease-music.png` — NetEase Cloud Music Cantopop lyrics (Simplified Chinese)
+- `11-qq-music.png` — QQ Music Cantopop lyrics (Simplified Chinese)
