@@ -1,29 +1,69 @@
-<h1>Inject Jyutping <ruby>幫<rt>bong1</rt></ruby> <ruby>漢<rt>hon3</rt></ruby> <ruby>字<rt>zi6</rt></ruby> <ruby>標<rt>biu1</rt></ruby> <ruby>粵<rt>jyut6</rt></ruby> <ruby>拼<rt>ping3</rt></ruby></h1>
+[English](README-en.md)
 
-呢個係一個可以幫網頁上面嘅漢字自動標註粵拼嘅 Chrome、Firefox 同 Edge 擴充功能，係學習粵拼同粵語嘅強大工具。
+<p align="center">
+  <a href="https://canclid.org/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/canclid-lockup-horizontal-on-dark.svg"/>
+      <source media="(prefers-color-scheme: light)" srcset="./assets/canclid-lockup-horizontal.svg"/>
+      <img src="./assets/canclid-lockup-horizontal.svg" alt="CanCLID 粵語計算語言學基礎建設組" width="240"/>
+    </picture>
+  </a>
+</p>
 
-A browser extension for Google Chrome, Mozilla Firefox, and Microsoft Edge that adds Cantonese pronunciation (Jyutping) on Chinese characters, a powerful tool for learning Cantonese and Jyutping.
+<h1 align="center">注入粵拼 Inject Jyutping</h1>
 
-<h2>Install <ruby>安<rt>on1</rt></ruby> <ruby>裝<rt>zong1</rt></ruby></h2>
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/%E6%8E%88%E6%AC%8A-BSD--2--Clause-0969da?style=flat&labelColor=12151C" alt="License: BSD-2-Clause" height="24"/></a>
+  <a href="https://github.com/CanCLID/inject-jyutping/releases"><img src="https://img.shields.io/github/v/release/CanCLID/inject-jyutping?style=flat&label=%E7%A9%A9%E5%AE%9A%E7%89%88%E6%9C%AC&labelColor=12151C&color=0969da" alt="穩定版本" height="24"/></a>
+  <a href="https://github.com/CanCLID/inject-jyutping/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/CanCLID/inject-jyutping/build.yml?style=flat&label=%E7%B7%A8%E8%AD%AF%E6%B8%AC%E8%A9%A6&labelColor=12151C&logo=github&logoColor=white" alt="編譯測試" height="24"/></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/divider-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/badges/divider-light.svg"/><img src="./assets/badges/divider-light.svg" alt="" height="24"/></picture>
+  <a href="https://chrome.google.com/webstore/detail/inject-jyutping/lfgpgjkjglogbndlkikjgbbfoiofbdjp"><img src="https://img.shields.io/chrome-web-store/v/lfgpgjkjglogbndlkikjgbbfoiofbdjp?style=flat&label=Chrome&labelColor=12151C&color=0969da&logo=googlechrome&logoColor=white" alt="Chrome Web Store" height="24"/></a>
+  <a href="https://addons.mozilla.org/firefox/addon/inject-jyutping/"><img src="https://img.shields.io/amo/v/inject-jyutping?style=flat&label=Firefox&labelColor=12151C&color=0969da&logo=firefoxbrowser&logoColor=white" alt="Firefox Add-ons" height="24"/></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/divider-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/badges/divider-light.svg"/><img src="./assets/badges/divider-light.svg" alt="" height="24"/></picture>
+  <a href="https://jyutping.org/jyutping/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/jyutping-zh-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/badges/jyutping-zh-light.svg"/><img src="./assets/badges/jyutping-zh-light.svg" alt="粵拼標準參考" height="24"/></picture></a>
+  <a href="https://t.me/rime_cantonese"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/telegram-zh-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/badges/telegram-zh-light.svg"/><img src="./assets/badges/telegram-zh-light.svg" alt="Telegram 交流組" height="24"/></picture></a>
+</p>
 
--   [Chrome Web Store](https://chrome.google.com/webstore/detail/inject-jyutping/lfgpgjkjglogbndlkikjgbbfoiofbdjp)
--   [Firefox Browser Add-On](https://addons.mozilla.org/firefox/addon/inject-jyutping/)
+<p align="center">
+  本項目由<a href="https://canclid.org/">粵語計算語言學基礎建設組 CanCLID</a>開發同維護，按「<a href="./LICENSE">BSD 2-Clause</a>」協議開源發佈。
+</p>
 
-<h2>Shortcut <ruby>快<rt>faai3</rt></ruby> <ruby>捷<rt>zit6</rt></ruby> <ruby>鍵<rt>gin6</rt></ruby></h2>
+<p align="center">
+  <img src="./store/promo/marquee-1400x560.png" alt="注入粵拼 Inject Jyutping 預覽" width="840"/>
+</p>
 
-預設快捷鍵係 **`Alt+Shift+J`**（可以喺瀏覽器嘅擴充功能快捷鍵設定度自定義），用嚟即時開關目前頁面嘅粵拼顯示。
+---
 
-The default keyboard shortcut is **`Alt+Shift+J`** (customizable in your browser's extension shortcut settings) to toggle Jyutping display on the current page.
+幫網頁漢字自動加粵拼，學習粵語拼音同粵語嘅強大工具，支援 Google Chrome、Mozilla Firefox 同 Microsoft Edge。
 
-<h2>Preview <ruby>預<rt>jyu6</rt></ruby> <ruby>覽<rt>laam5</rt></ruby></h2>
+## 安裝
 
-![Demo](./demo.jpg)
+- **[Chrome Web Store](https://chrome.google.com/webstore/detail/inject-jyutping/lfgpgjkjglogbndlkikjgbbfoiofbdjp)**（適用於 Chrome、Edge 及其他 Chromium 瀏覽器）
+- **[Firefox Browser Add-Ons](https://addons.mozilla.org/firefox/addon/inject-jyutping/)**
+- **[GitHub Releases](https://github.com/CanCLID/inject-jyutping/releases)**（直接下載預編譯 ZIP 包）
 
-<h2>Development <ruby>開<rt>hoi1</rt></ruby> <ruby>發<rt>faat3</rt></ruby></h2>
+## 主要功能
 
-執行以下命令：
+- **語境詞彙標音**：內置 [rime-cantonese](https://github.com/rime/rime-cantonese) 詞庫（經 [to-jyutping](https://github.com/CanCLID/to-jyutping)），根據語境自動揀啱讀音，支援繁體同簡體中文網頁。
+- **聲韻調分色（預設開啓，可即時關閉）**：用清晰易睇、色覺友善嘅配色分開聲母（靛紫）、韻母（青綠）、陰調 1–3（琥珀橙）同陽調 4–6（緋紅），自動適應淺色、深色同彩色橫幅背景。
+- **調形視覺顯示**：可以喺數字聲調（`zi6`）同調形符號（`ziˍ₆`）之間自由切換，一眼睇清粵語六個聲調嘅高低走勢。
+- **三段大細即時調節**：提供「細／中／大」三級粵拼大細，一撳即刻生效唔使刷新頁面，仲會保留網頁原本嘅字體同整齊排版。
+- **複製貼上唔帶粵拼**：粵拼標註唔會干擾選字同複製，複製網頁段落出嚟依然係乾乾淨淨嘅漢字。
+- **快捷鍵**：隨時撳 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd>（可以喺瀏覽器擴充功能快捷鍵度自訂）開關目前分頁嘅粵拼顯示。
+- **選定文字注入**：淨係想標部份文字？選定文字之後右鍵選單揀「注入粵拼」，單獨幫指定文字標粵拼。
+- **完全離線、保障私隱**：所有轉換全部喺本機完成，唔會收集或者傳送任何瀏覽內容去外部伺服器。
 
-Run the following command:
+## 效果預覽
+
+| 彈出設定面板 | 選定文字右鍵單獨注入 |
+| :---: | :---: |
+| <img src="./store/screenshots/01-popup-ui.png" alt="彈出設定面板預覽" width="420"/> | <img src="./store/screenshots/08-selection-inject-yue.png" alt="選定文字右鍵單獨注入預覽" width="420"/> |
+| **粵拼網站文章頁（深藍橫幅＋調形）** | **粵文維基百科詞條** |
+| <img src="./store/screenshots/02-jyutping-org.png" alt="jyutping.org 文章預覽" width="420"/> | <img src="./store/screenshots/03-wiki-article.png" alt="粵文維基百科詞條預覽" width="420"/> |
+
+## 開發
+
+執行以下命令安裝依賴並啓動開發模式：
 
 ```sh
 npm i
@@ -32,12 +72,14 @@ npm start
 
 再去瀏覽器「擴充功能」頁撳「載入未封裝項目」並揀選 `dist` 資料夾。
 
-And navigate to the browser “Extensions” page, click “Load Unpacked” and select the `dist` folder.
-
 要產生用於發佈嘅版本，請執行：
-
-To generate a production build, run:
 
 ```sh
 npm run build
 ```
+
+## 已知限制與聯絡
+
+- **Google Docs**：自從 2021 年開始，Google Docs 改用基於 canvas 嘅渲染方式，令本程式無法獲取文件內嘅文本，所以冇辦法繼續為 Google Docs 入面嘅漢字標註粵拼（詳見 [Google Workspace 更新公告](https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html)）。
+- **粵拼標準參考**：[jyutping.org](https://jyutping.org/)
+- **意見反饋**：歡迎提交 [GitHub Issue](https://github.com/CanCLID/inject-jyutping/issues) 或電郵至 [support@jyutping.org](mailto:support@jyutping.org)
