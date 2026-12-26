@@ -1,0 +1,35 @@
+{
+    "langCode": {
+        "message": "ms"
+    },
+    "extensionName": {
+        "message": "注入粵拼 Sisip Jyutping"
+    },
+    "extensionDescription": {
+        "message": "自動為網頁漢字標註粵拼｜Paparkan sebutan Kantonis (Jyutping) berwarna & kontur nada pada halaman web. 100% luar talian."
+    },
+    "contextMenuItemDoInjectJyutping": {
+        "message": "Sisip Jyutping"
+    },
+    "popupCheckboxText": {
+        "message": "Sisip secara automatik"
+    },
+    "popupContourCheckboxText": {
+        "message": "Papar kontur nada"
+    },
+    "popupRubySizeText": {
+        "message": "Saiz anotasi"
+    },
+    "popupColorModeText": {
+        "message": "Warna mengikut bunyi"
+    },
+    "refreshPromptText": {
+        "message": "Sila muat semula halaman untuk mengaktifkan perubahan."
+    },
+    "refreshButtonText": {
+        "message": "Muat semula"
+    },
+    "commandToggleJyutping": {
+        "message": "Togol paparan Jyutping"
+    }
+}

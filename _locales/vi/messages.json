@@ -1,0 +1,35 @@
+{
+    "langCode": {
+        "message": "vi"
+    },
+    "extensionName": {
+        "message": "注入粵拼 Chú âm Việt bính (Jyutping)"
+    },
+    "extensionDescription": {
+        "message": "自動為網頁漢字標註粵拼｜Tự động chú âm Quảng Đông (Jyutping) phân màu & nét thanh trên trang web. 100% ngoại tuyến."
+    },
+    "contextMenuItemDoInjectJyutping": {
+        "message": "Chú âm Việt bính (Jyutping)"
+    },
+    "popupCheckboxText": {
+        "message": "Tự động chú âm"
+    },
+    "popupContourCheckboxText": {
+        "message": "Hiển thị nét thanh điệu"
+    },
+    "popupRubySizeText": {
+        "message": "Cỡ chữ chú âm"
+    },
+    "popupColorModeText": {
+        "message": "Phân màu âm vị"
+    },
+    "refreshPromptText": {
+        "message": "Vui lòng tải lại trang để áp dụng thay đổi."
+    },
+    "refreshButtonText": {
+        "message": "Tải lại"
+    },
+    "commandToggleJyutping": {
+        "message": "Bật/tắt hiển thị Việt bính (Jyutping)"
+    }
+}

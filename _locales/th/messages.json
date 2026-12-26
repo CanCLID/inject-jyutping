@@ -1,0 +1,35 @@
+{
+    "langCode": {
+        "message": "th"
+    },
+    "extensionName": {
+        "message": "注入粵拼 แสดงเสียงกวางตุ้ง (Jyutping)"
+    },
+    "extensionDescription": {
+        "message": "自動為網頁漢字標註粵拼｜เติมเสียงอ่านกวางตุ้ง (Jyutping) แยกสีและเส้นวรรณยุกต์บนหน้าเว็บ ทำงานออฟไลน์ 100%"
+    },
+    "contextMenuItemDoInjectJyutping": {
+        "message": "แสดงเสียงกวางตุ้ง (Jyutping)"
+    },
+    "popupCheckboxText": {
+        "message": "แสดงอัตโนมัติ"
+    },
+    "popupContourCheckboxText": {
+        "message": "แสดงเส้นวรรณยุกต์"
+    },
+    "popupRubySizeText": {
+        "message": "ขนาดคำอ่าน"
+    },
+    "popupColorModeText": {
+        "message": "แยกสีตามหน่วยเสียง"
+    },
+    "refreshPromptText": {
+        "message": "โปรดรีเฟรชหน้าเว็บเพื่อให้การเปลี่ยนแปลงมีผล"
+    },
+    "refreshButtonText": {
+        "message": "รีเฟรช"
+    },
+    "commandToggleJyutping": {
+        "message": "เปิด/ปิดการแสดงเสียงกวางตุ้ง (Jyutping)"
+    }
+}
