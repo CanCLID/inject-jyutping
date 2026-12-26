@@ -12,8 +12,31 @@ browser.runtime.onConnect.addListener(port => {
 
 /* Context Menu */
 
+async function setupContextMenu() {
+    await browser.contextMenus.removeAll();
+    browser.contextMenus.create({
+        id: 'do-inject-jyutping',
+        title: browser.i18n.getMessage('contextMenuItemDoInjectJyutping'),
+        contexts: ['selection', 'page'],
+    });
+}
+
+browser.runtime.onInstalled.addListener(() => {
+    setupContextMenu().catch(() => {});
+});
+
+browser.runtime.onStartup.addListener(() => {
+    setupContextMenu().catch(() => {});
+});
+
 browser.contextMenus.onClicked.addListener((info, tab) => {
-    if (info.menuItemId === 'do-inject-jyutping' && tab?.id !== undefined) {
+    if (info.menuItemId !== 'do-inject-jyutping' || tab?.id === undefined) {
+        return;
+    }
+    if (info.selectionText) {
+        const options = info.frameId !== undefined ? { frameId: info.frameId } : undefined;
+        browser.tabs.sendMessage(tab.id, { name: 'do-inject-jyutping-selection' }, options).catch(() => {});
+    } else {
         browser.tabs.sendMessage(tab.id, { name: 'do-inject-jyutping' }).catch(() => {});
     }
 });
@@ -28,12 +51,3 @@ browser.commands.onCommand.addListener(async command => {
         }
     }
 });
-
-(async () => {
-    await browser.contextMenus.removeAll();
-    browser.contextMenus.create({
-        id: 'do-inject-jyutping',
-        title: browser.i18n.getMessage('contextMenuItemDoInjectJyutping'),
-        contexts: ['page'],
-    });
-})();

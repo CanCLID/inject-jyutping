@@ -277,11 +277,89 @@ function init() {
     });
 }
 
+function collectRangeTextNodes(range: Range): Text[] {
+    if (range.collapsed) {
+        return [];
+    }
+    const { startContainer, startOffset, endContainer, endOffset, commonAncestorContainer } = range;
+
+    if (startContainer === endContainer && startContainer.nodeType === Node.TEXT_NODE) {
+        const textNode = startContainer as Text;
+        if (isIgnoredElement(textNode.parentElement) || startOffset >= endOffset || startOffset >= textNode.data.length) {
+            return [];
+        }
+        if (endOffset < textNode.data.length) {
+            textNode.splitText(endOffset);
+        }
+        const target = startOffset > 0 ? textNode.splitText(startOffset) : textNode;
+        return [target];
+    }
+
+    const walker = document.createTreeWalker(commonAncestorContainer, NodeFilter.SHOW_TEXT);
+    const rawNodes: Text[] = [];
+    let current = walker.nextNode();
+    while (current) {
+        const textNode = current as Text;
+        if (
+            !isIgnoredElement(textNode.parentElement) &&
+            range.intersectsNode(textNode) &&
+            !(textNode === startContainer && startOffset >= textNode.data.length) &&
+            !(textNode === endContainer && endOffset === 0)
+        ) {
+            rawNodes.push(textNode);
+        }
+        current = walker.nextNode();
+    }
+
+    const targets: Text[] = [];
+    for (const node of rawNodes) {
+        let target = node;
+        if (node === endContainer && endOffset < node.data.length) {
+            node.splitText(endOffset);
+        }
+        if (node === startContainer && startOffset > 0) {
+            target = node.splitText(startOffset);
+        }
+        targets.push(target);
+    }
+    return targets;
+}
+
+function injectSelection() {
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+        return;
+    }
+    const ranges: Range[] = [];
+    for (let idx = 0; idx < selection.rangeCount; idx++) {
+        const range = selection.getRangeAt(idx);
+        if (!range.collapsed) {
+            ranges.push(range.cloneRange());
+        }
+    }
+    if (ranges.length === 0) {
+        return;
+    }
+
+    document.documentElement.classList.remove('inject-jyutping-hidden');
+    const targets: Text[] = [];
+    for (const range of ranges) {
+        targets.push(...collectRangeTextNodes(range));
+    }
+    selection.removeAllRanges();
+
+    for (const textNode of targets) {
+        forEachText(textNode, convertText, getClosestLang(textNode.parentElement));
+    }
+}
+
 browser.runtime.onMessage.addListener(msg => {
     if (typeof msg === 'object' && msg && 'name' in msg) {
         if (msg.name === 'do-inject-jyutping') {
             document.documentElement.classList.remove('inject-jyutping-hidden');
             init();
+        } else if (msg.name === 'do-inject-jyutping-selection') {
+            injectSelection();
         } else if (msg.name === 'toggle-jyutping') {
             if (!initialized) {
                 document.documentElement.classList.remove('inject-jyutping-hidden');
