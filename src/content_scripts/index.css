@@ -1,8 +1,21 @@
+/* Reserve vertical space inside the ruby itself so annotations never crowd
+   into the neighbouring line, even on pages with a tight line-height.
+   This does not touch the host page's own line-height. */
+ruby.inject-jyutping {
+    line-height: 1.9;
+}
+
+/* When the annotations are hidden, let the host line-height apply again. */
+html.inject-jyutping-hidden ruby.inject-jyutping {
+    line-height: inherit;
+}
+
+/* Keep annotations compact so they neither collide with each other nor
+   stretch paragraphs wider than the original text. */
 ruby.inject-jyutping > rt {
-    font-size: 0.74em;
+    font-size: 0.55em;
+    line-height: 1.25;
     font-variant: initial;
-    margin-left: 0.1em;
-    margin-right: 0.1em;
     text-transform: initial;
     letter-spacing: initial;
 }
