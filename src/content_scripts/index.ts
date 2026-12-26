@@ -38,6 +38,11 @@ function makeRuby(ch: string, pronunciation: string): Element {
     const rt = document.createElement('rt');
     rt.lang = 'yue-Latn';
     rt.dataset['content'] = pronunciation;
+    if (pronunciation.length >= 6) {
+        rt.dataset['width'] = 'long';
+    } else if (pronunciation.length === 5) {
+        rt.dataset['width'] = 'mid';
+    }
     ruby.appendChild(rt);
 
     return ruby;

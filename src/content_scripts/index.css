@@ -5,14 +5,14 @@ span.inject-jyutping-group {
     min-width: 0;
 }
 
-/* Scale annotation size optically (compact on prose, capped on large headings,
-   legible on small labels) and reserve matching vertical room inside the ruby
-   itself without mutating the host page's own block line-height. */
+/* Scale annotation size optically (crisp and legible on body and small labels,
+   capped cleanly on large headings) and reserve matching vertical room inside
+   the ruby itself without mutating the host page's own block line-height. */
 ruby.inject-jyutping {
-    --inject-jyutping-rt-size: clamp(0.5rem, 0.52em, 0.84rem);
+    --inject-jyutping-rt-size: clamp(0.65rem, 0.65em, 1rem);
     ruby-align: center;
     ruby-position: over;
-    line-height: calc(1em + 2.05 * var(--inject-jyutping-rt-size));
+    line-height: calc(1em + 1.88 * var(--inject-jyutping-rt-size));
 }
 
 /* When the annotations are hidden, let the host line-height apply again. */
@@ -21,8 +21,8 @@ html.inject-jyutping-hidden ruby.inject-jyutping {
 }
 
 /* Use condensed Latin metrics, regular weight, crisp inter-syllable padding,
-   and softened contrast so Jyutping stays scannable without stretching
-   paragraphs wider or crowding against the Chinese base text. */
+   and strong legibility contrast so Jyutping stays easy to read without
+   stretching paragraphs wider or colliding with neighboring lines. */
 ruby.inject-jyutping > rt {
     font-family:
         'SF Pro Condensed',
@@ -43,11 +43,24 @@ ruby.inject-jyutping > rt {
     font-variant: normal;
     text-transform: none;
     text-decoration: none;
-    letter-spacing: -0.01em;
-    padding-inline: 0.18em;
+    letter-spacing: -0.015em;
+    padding-inline: 0.12em;
     padding-bottom: 0.1em;
-    color: color-mix(in srgb, currentColor 82%, transparent);
+    color: color-mix(in srgb, currentColor 92%, transparent);
     user-select: none;
+}
+
+/* Gently tighten long 5+ character syllables (e.g. gwok3, coeng4, gwaang3)
+   so they don't punch ragged gaps into surrounding CJK characters. */
+ruby.inject-jyutping > rt[data-width='mid'] {
+    letter-spacing: -0.035em;
+    padding-inline: 0.08em;
+}
+
+ruby.inject-jyutping > rt[data-width='long'] {
+    font-size: calc(var(--inject-jyutping-rt-size) * 0.92);
+    letter-spacing: -0.045em;
+    padding-inline: 0.06em;
 }
 
 ruby.inject-jyutping > rt::after {
