@@ -60,6 +60,7 @@
 }
 
 body {
+    --rt-scale: 1;
     margin: 0;
     min-width: 304px;
     background-color: var(--bg-color);
@@ -67,6 +68,14 @@ body {
     font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
+}
+
+body[data-size='sm'] {
+    --rt-scale: 0.82;
+}
+
+body[data-size='lg'] {
+    --rt-scale: 1.14;
 }
 
 #container {
@@ -91,7 +100,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    padding: 9px 11px 10px 12px;
+    padding: 10px 11px 10px 12px;
     background-color: var(--sub-bg);
     border: 1px solid var(--sub-border);
     border-radius: 10px;
@@ -112,13 +121,13 @@ body {
 }
 
 .cantonese-label--primary {
-    gap: 0.2em;
+    gap: 0.24em;
     font-size: 1.125rem;
     font-weight: 600;
 }
 
 .cantonese-label--secondary {
-    gap: 0.14em;
+    gap: 0.18em;
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--text-color);
@@ -131,11 +140,11 @@ body {
 }
 
 .cantonese-label--primary > ruby {
-    min-width: 2.02em;
+    min-width: 2.15em;
 }
 
 .cantonese-label--secondary > ruby {
-    min-width: 2.25em;
+    min-width: 2.38em;
 }
 
 .cantonese-label > ruby > rt {
@@ -165,27 +174,19 @@ body[data-ready='true'] .cantonese-label > ruby > rt {
 .primary-row[data-active='true'] .cantonese-label > ruby > rt,
 .secondary-panel[data-active='true'] .cantonese-label > ruby > rt {
     opacity: 1;
-    transform: translateY(0) scale(1);
-}
-
-#ruby-size[data-size='sm'] .cantonese-label > ruby > rt {
-    transform: translateY(0) scale(0.84);
-}
-
-#ruby-size[data-size='lg'] .cantonese-label > ruby > rt {
-    transform: translateY(0) scale(1.14);
+    transform: translateY(0) scale(var(--rt-scale));
 }
 
 body[data-ready='true'] .primary-row[data-active='true'] .cantonese-label > ruby:nth-child(2) > rt {
-    transition-delay: 28ms;
+    transition-delay: 28ms, 0ms;
 }
 
 body[data-ready='true'] .primary-row[data-active='true'] .cantonese-label > ruby:nth-child(3) > rt {
-    transition-delay: 56ms;
+    transition-delay: 56ms, 0ms;
 }
 
 body[data-ready='true'] .primary-row[data-active='true'] .cantonese-label > ruby:nth-child(4) > rt {
-    transition-delay: 84ms;
+    transition-delay: 84ms, 0ms;
 }
 
 .native-label {

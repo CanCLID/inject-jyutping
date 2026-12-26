@@ -105,6 +105,7 @@ function syncPreview() {
     rubySizePanel.dataset['size'] = rubySize;
     colorModePanel.dataset['active'] = 'true';
     colorModePanel.dataset['color'] = colorEnabled ? 'on' : 'off';
+    document.body.dataset['size'] = rubySize;
     document.body.dataset['color'] = colorEnabled ? 'on' : 'off';
 
     colorOffSwatch.textContent = contourEnabled ? 'ziˍ₆' : 'zi6';
