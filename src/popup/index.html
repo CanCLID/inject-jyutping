@@ -67,6 +67,56 @@
                 </div>
             </div>
 
+            <div class="secondary-panel" id="ruby-size" data-active="true" data-size="md">
+                <div class="setting-info">
+                    <div lang="yue" class="cantonese-label cantonese-label--secondary" id="ruby-size-cantonese-text">
+                        <ruby>拼<rp>(</rp><rt lang="yue-Latn" data-plain="ping3" data-contour="ping-³">ping3</rt><rp>)</rp></ruby
+                        ><ruby>音<rp>(</rp><rt lang="yue-Latn" data-plain="jam1" data-contour="jamˉ¹">jam1</rt><rp>)</rp></ruby
+                        ><ruby>大<rp>(</rp><rt lang="yue-Latn" data-plain="daai6" data-contour="daaiˍ₆">daai6</rt><rp>)</rp></ruby
+                        ><ruby>細<rp>(</rp><rt lang="yue-Latn" data-plain="sai3" data-contour="sai-³">sai3</rt><rp>)</rp></ruby>
+                    </div>
+                    <div class="native-label native-label--secondary" id="ruby-size-native-text"></div>
+                </div>
+                <div
+                    class="segmented-control segmented-control--three"
+                    role="radiogroup"
+                    aria-labelledby="ruby-size-cantonese-text ruby-size-native-text"
+                >
+                    <span class="segmented-thumb" aria-hidden="true"></span>
+                    <label class="segmented-option">
+                        <input
+                            class="segmented-input"
+                            id="size-sm-radio"
+                            type="radio"
+                            name="ruby-size"
+                            value="sm"
+                        />
+                        <span id="size-sm-label">細</span>
+                    </label>
+                    <label class="segmented-option">
+                        <input
+                            class="segmented-input"
+                            id="size-md-radio"
+                            type="radio"
+                            name="ruby-size"
+                            value="md"
+                            checked
+                        />
+                        <span id="size-md-label">中</span>
+                    </label>
+                    <label class="segmented-option">
+                        <input
+                            class="segmented-input"
+                            id="size-lg-radio"
+                            type="radio"
+                            name="ruby-size"
+                            value="lg"
+                        />
+                        <span id="size-lg-label">大</span>
+                    </label>
+                </div>
+            </div>
+
             <div class="refresh-notice" id="refresh-prompt" role="status" aria-live="polite" data-visible="false">
                 <div class="refresh-notice-inner">
                     <div class="refresh-notice-box">

@@ -17,6 +17,18 @@
     "popupContourCheckboxText": {
         "message": "Display tone contours"
     },
+    "popupRubySizeText": {
+        "message": "Annotation size"
+    },
+    "rubySizeSmall": {
+        "message": "S"
+    },
+    "rubySizeMedium": {
+        "message": "M"
+    },
+    "rubySizeLarge": {
+        "message": "L"
+    },
     "refreshPromptText": {
         "message": "Please refresh the page for the change to take effect."
     },

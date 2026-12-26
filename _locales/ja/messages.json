@@ -17,6 +17,18 @@
     "popupContourCheckboxText": {
         "message": "調形を表示"
     },
+    "popupRubySizeText": {
+        "message": "ルビのサイズ"
+    },
+    "rubySizeSmall": {
+        "message": "小"
+    },
+    "rubySizeMedium": {
+        "message": "中"
+    },
+    "rubySizeLarge": {
+        "message": "大"
+    },
     "refreshPromptText": {
         "message": "変更を有効にするには、ページを再読み込みしてください。"
     },

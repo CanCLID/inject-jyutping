@@ -223,11 +223,28 @@ browser.runtime.onMessage.addListener(msg => {
     return undefined;
 });
 
+type RubySize = 'sm' | 'md' | 'lg';
+
+function normalizeRubySize(value: unknown): RubySize {
+    return value === 'sm' || value === 'lg' ? value : 'md';
+}
+
+function applyRubySize(value: unknown) {
+    document.documentElement.dataset['injectJyutpingSize'] = normalizeRubySize(value);
+}
+
 let contourEnabled: boolean = false;
 
+browser.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName === 'local' && 'rubySize' in changes) {
+        applyRubySize(changes['rubySize']?.newValue);
+    }
+});
+
 async function autoInit() {
-    const storage = await browser.storage.local.get(['enabled', 'contourEnabled']);
+    const storage = await browser.storage.local.get(['enabled', 'contourEnabled', 'rubySize']);
     contourEnabled = storage['contourEnabled'] === true;
+    applyRubySize(storage['rubySize']);
     if (storage['enabled'] !== false) {
         init();
     }

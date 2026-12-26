@@ -17,6 +17,18 @@
     "popupContourCheckboxText": {
         "message": ""
     },
+    "popupRubySizeText": {
+        "message": ""
+    },
+    "rubySizeSmall": {
+        "message": "細"
+    },
+    "rubySizeMedium": {
+        "message": "中"
+    },
+    "rubySizeLarge": {
+        "message": "大"
+    },
     "refreshPromptText": {
         "message": ""
     },

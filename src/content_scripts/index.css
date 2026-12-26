@@ -5,14 +5,26 @@ span.inject-jyutping-group {
     min-width: 0;
 }
 
-/* Scale annotation size optically (crisp and legible on body and small labels,
-   capped cleanly on large headings) and reserve matching vertical room inside
-   the ruby itself without mutating the host page's own block line-height. */
+/* Scale annotation size optically across three user-selectable presets
+   (sm / md / lg) while inheriting the host page's own typeface, and reserve
+   matching vertical room inside the ruby itself without mutating the host
+   page's own block line-height. */
 ruby.inject-jyutping {
-    --inject-jyutping-rt-size: clamp(0.65rem, 0.65em, 1rem);
+    --inject-jyutping-rt-size: clamp(0.625rem, 0.58em, 0.95rem);
+    --inject-jyutping-lh-factor: 1.92;
     ruby-align: center;
     ruby-position: over;
-    line-height: calc(1em + 1.88 * var(--inject-jyutping-rt-size));
+    line-height: calc(1em + var(--inject-jyutping-lh-factor) * var(--inject-jyutping-rt-size));
+}
+
+html[data-inject-jyutping-size='sm'] ruby.inject-jyutping {
+    --inject-jyutping-rt-size: clamp(0.5625rem, 0.5em, 0.85rem);
+    --inject-jyutping-lh-factor: 2;
+}
+
+html[data-inject-jyutping-size='lg'] ruby.inject-jyutping {
+    --inject-jyutping-rt-size: clamp(0.6875rem, 0.66em, 1.05rem);
+    --inject-jyutping-lh-factor: 1.86;
 }
 
 /* When the annotations are hidden, let the host line-height apply again. */
@@ -20,22 +32,10 @@ html.inject-jyutping-hidden ruby.inject-jyutping {
     line-height: inherit;
 }
 
-/* Use condensed Latin metrics, regular weight, crisp inter-syllable padding,
-   and strong legibility contrast so Jyutping stays easy to read without
-   stretching paragraphs wider or colliding with neighboring lines. */
+/* Inherit the host page's font family, normalize weight/style, add crisp
+   inter-syllable padding, and keep high readability without colliding with
+   neighboring lines. */
 ruby.inject-jyutping > rt {
-    font-family:
-        'SF Pro Condensed',
-        'Avenir Next Condensed',
-        'Bahnschrift Condensed',
-        'Roboto Condensed',
-        'Arial Narrow',
-        'Liberation Sans Narrow',
-        'Nimbus Sans Narrow',
-        ui-sans-serif,
-        system-ui,
-        sans-serif;
-    font-stretch: condensed;
     font-size: var(--inject-jyutping-rt-size);
     font-weight: 400;
     font-style: normal;
@@ -43,24 +43,25 @@ ruby.inject-jyutping > rt {
     font-variant: normal;
     text-transform: none;
     text-decoration: none;
-    letter-spacing: -0.015em;
-    padding-inline: 0.12em;
+    letter-spacing: -0.02em;
+    padding-inline: 0.14em;
     padding-bottom: 0.1em;
-    color: color-mix(in srgb, currentColor 92%, transparent);
+    color: color-mix(in srgb, currentColor 90%, transparent);
     user-select: none;
 }
 
 /* Gently tighten long 5+ character syllables (e.g. gwok3, coeng4, gwaang3)
    so they don't punch ragged gaps into surrounding CJK characters. */
 ruby.inject-jyutping > rt[data-width='mid'] {
+    font-size: calc(var(--inject-jyutping-rt-size) * 0.94);
     letter-spacing: -0.035em;
-    padding-inline: 0.08em;
+    padding-inline: 0.1em;
 }
 
 ruby.inject-jyutping > rt[data-width='long'] {
-    font-size: calc(var(--inject-jyutping-rt-size) * 0.92);
+    font-size: calc(var(--inject-jyutping-rt-size) * 0.86);
     letter-spacing: -0.045em;
-    padding-inline: 0.06em;
+    padding-inline: 0.08em;
 }
 
 ruby.inject-jyutping > rt::after {

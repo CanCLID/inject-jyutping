@@ -53,7 +53,7 @@
 
 body {
     margin: 0;
-    min-width: 292px;
+    min-width: 304px;
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -65,7 +65,7 @@ body {
     padding: 14px 16px 14px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 /* Primary control row: 自動注入 */
@@ -127,7 +127,7 @@ body {
 }
 
 .cantonese-label--secondary > ruby {
-    min-width: 2.05em;
+    min-width: 2.25em;
 }
 
 .cantonese-label > ruby > rt {
@@ -158,6 +158,14 @@ body[data-ready='true'] .cantonese-label > ruby > rt {
 .secondary-panel[data-active='true'] .cantonese-label > ruby > rt {
     opacity: 1;
     transform: translateY(0) scale(1);
+}
+
+#ruby-size[data-size='sm'] .cantonese-label > ruby > rt {
+    transform: translateY(0) scale(0.84);
+}
+
+#ruby-size[data-size='lg'] .cantonese-label > ruby > rt {
+    transform: translateY(0) scale(1.14);
 }
 
 body[data-ready='true'] .primary-row[data-active='true'] .cantonese-label > ruby:nth-child(2) > rt {
@@ -264,17 +272,21 @@ body[data-ready='true'] .toggle-track::before {
     transform: translateX(20px) scale(0.94);
 }
 
-/* Secondary segmented control: zi6 | ziˍ₆ */
+/* Secondary segmented controls: zi6 | ziˍ₆ and 細 | 中 | 大 */
 .segmented-control {
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
     flex-shrink: 0;
-    width: 90px;
+    width: 96px;
     padding: 3px;
     background-color: var(--seg-bg);
     border-radius: 8px;
     user-select: none;
+}
+
+.segmented-control--three {
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .segmented-thumb {
@@ -290,8 +302,24 @@ body[data-ready='true'] .toggle-track::before {
     pointer-events: none;
 }
 
+.segmented-control--three .segmented-thumb {
+    width: calc((100% - 6px) / 3);
+}
+
 .secondary-panel[data-contour='true'] .segmented-thumb {
     transform: translateX(100%);
+}
+
+#ruby-size[data-size='sm'] .segmented-thumb {
+    transform: translateX(0);
+}
+
+#ruby-size[data-size='md'] .segmented-thumb {
+    transform: translateX(100%);
+}
+
+#ruby-size[data-size='lg'] .segmented-thumb {
+    transform: translateX(200%);
 }
 
 body[data-ready='true'] .segmented-thumb {
@@ -342,7 +370,7 @@ body[data-ready='true'] .segmented-option {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    margin-top: -12px;
+    margin-top: -10px;
 }
 
 body[data-ready='true'] .refresh-notice {
