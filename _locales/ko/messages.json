@@ -3,7 +3,7 @@
         "message": "ko"
     },
     "extensionName": {
-        "message": "월병(粵拼)을 주입"
+        "message": "注入粵拼 월병(粵拼)을 주입"
     },
     "extensionDescription": {
         "message": "한자에 광동어의 발음(월병/粵拼)을 붙인다."

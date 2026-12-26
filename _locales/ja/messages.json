@@ -3,7 +3,7 @@
         "message": "ja"
     },
     "extensionName": {
-        "message": "粤拼を注入"
+        "message": "注入粵拼 粤拼を注入"
     },
     "extensionDescription": {
         "message": "漢字に広東語の発音（粤拼）を付けます。"
