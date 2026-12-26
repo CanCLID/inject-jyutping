@@ -117,6 +117,48 @@
                 </div>
             </div>
 
+            <div class="secondary-panel" id="color-mode" data-active="true" data-color="on">
+                <div class="setting-info">
+                    <div lang="yue" class="cantonese-label cantonese-label--secondary" id="color-mode-cantonese-text">
+                        <ruby>聲<rp>(</rp><rt lang="yue-Latn" data-plain="sing1" data-contour="singˉ¹">sing1</rt><rp>)</rp></ruby
+                        ><ruby>韻<rp>(</rp><rt lang="yue-Latn" data-plain="wan5" data-contour="wanˏ₅">wan5</rt><rp>)</rp></ruby
+                        ><ruby>分<rp>(</rp><rt lang="yue-Latn" data-plain="fan1" data-contour="fanˉ¹">fan1</rt><rp>)</rp></ruby
+                        ><ruby>色<rp>(</rp><rt lang="yue-Latn" data-plain="sik1" data-contour="sikˉ¹">sik1</rt><rp>)</rp></ruby>
+                    </div>
+                    <div class="native-label native-label--secondary" id="color-mode-native-text"></div>
+                </div>
+                <div
+                    class="segmented-control"
+                    role="radiogroup"
+                    aria-labelledby="color-mode-cantonese-text color-mode-native-text"
+                >
+                    <span class="segmented-thumb" aria-hidden="true"></span>
+                    <label class="segmented-option">
+                        <input
+                            class="segmented-input"
+                            id="color-off-radio"
+                            type="radio"
+                            name="color-mode"
+                            value="off"
+                        />
+                        <span lang="yue-Latn" id="color-off-swatch">zi6</span>
+                    </label>
+                    <label class="segmented-option">
+                        <input
+                            class="segmented-input"
+                            id="color-on-radio"
+                            type="radio"
+                            name="color-mode"
+                            value="on"
+                            checked
+                        />
+                        <span lang="yue-Latn" class="color-swatch" id="color-on-swatch"
+                            ><span class="jp-i">z</span><span class="jp-f">i</span><span class="jp-t jp-t--low">6</span></span
+                        >
+                    </label>
+                </div>
+            </div>
+
             <div class="refresh-notice" id="refresh-prompt" role="status" aria-live="polite" data-visible="false">
                 <div class="refresh-notice-inner">
                     <div class="refresh-notice-box">

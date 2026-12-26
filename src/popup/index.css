@@ -6,6 +6,10 @@
     --text-color: #16202a;
     --muted-color: #526170;
     --rt-color: #0b6fb8;
+    --jp-c-i: #6d28d9;
+    --jp-c-f: #0f766e;
+    --jp-c-t-high: #b45309;
+    --jp-c-t-low: #dc2626;
     --track-off-bg: #d3dce5;
     --track-off-hover: #c3cfdb;
     --track-on-bg: #1592ec;
@@ -29,6 +33,10 @@
         --text-color: #e8eef4;
         --muted-color: #9ba8b5;
         --rt-color: #63b8ff;
+        --jp-c-i: #c4b5fd;
+        --jp-c-f: #5eead4;
+        --jp-c-t-high: #fcd34d;
+        --jp-c-t-low: #fda4af;
         --track-off-bg: #363f48;
         --track-off-hover: #434e59;
         --track-on-bg: #2699ee;
@@ -320,6 +328,35 @@ body[data-ready='true'] .toggle-track::before {
 
 #ruby-size[data-size='lg'] .segmented-thumb {
     transform: translateX(200%);
+}
+
+#color-mode[data-color='on'] .segmented-thumb {
+    transform: translateX(100%);
+}
+
+/* Live Palette 3 coloring on popup ruby labels and color swatch */
+body[data-color='on'] .cantonese-label > ruby > rt .jp-i,
+.color-swatch .jp-i {
+    color: var(--jp-c-i);
+}
+
+body[data-color='on'] .cantonese-label > ruby > rt .jp-f,
+.color-swatch .jp-f {
+    color: var(--jp-c-f);
+}
+
+body[data-color='on'] .cantonese-label > ruby > rt .jp-t--high,
+.color-swatch .jp-t--high {
+    color: var(--jp-c-t-high);
+}
+
+body[data-color='on'] .cantonese-label > ruby > rt .jp-t--low,
+.color-swatch .jp-t--low {
+    color: var(--jp-c-t-low);
+}
+
+.segmented-option:not(:has(.segmented-input:checked)) .color-swatch {
+    opacity: 0.72;
 }
 
 body[data-ready='true'] .segmented-thumb {

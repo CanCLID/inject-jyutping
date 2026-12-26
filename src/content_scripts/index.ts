@@ -24,25 +24,64 @@ function isTargetLang(locale: string): boolean {
     return lang !== 'ja' && lang !== 'ko' && lang !== 'vi';
 }
 
+const toneReplacements: Record<string, string> = {
+    '1': 'ˉ¹',
+    '2': '´²',
+    '3': '-³',
+    '4': 'ˎ₄',
+    '5': 'ˏ₅',
+    '6': 'ˍ₆',
+};
+
+const regex = /[1-6]/g;
+const JYUTPING_SPLIT_RE = /^(?:(gw|kw|ng|[bpmfdtnlgkhwzcsj])(?=[aeiou]|yu|m[1-6]|ng[1-6])|())([a-z]+)([1-6])$/;
+
 /**
- * Create a ruby element with the character and the pronunciation.
- * @param ch The character in a ruby element
- * @param pronunciation The pronunciation in a ruby element
- * @return The ruby element
+ * Create a ruby element with the character and its pronunciation split into
+ * initial, final, and tone pseudo-element slots so each part can be colored
+ * independently without introducing selectable text nodes inside <rt>.
  */
-function makeRuby(ch: string, pronunciation: string): Element {
+function makeRuby(ch: string, rawPronunciation: string, isLightText: boolean): Element {
     const ruby = document.createElement('ruby');
     ruby.classList.add('inject-jyutping');
+    if (isLightText) {
+        ruby.dataset['lightText'] = '1';
+    }
     ruby.textContent = ch;
 
     const rt = document.createElement('rt');
     rt.lang = 'yue-Latn';
-    rt.dataset['content'] = pronunciation;
-    if (pronunciation.length >= 6) {
+
+    const match = rawPronunciation.match(JYUTPING_SPLIT_RE);
+    const finalSpan = document.createElement('span');
+    let displayLen: number;
+
+    if (match) {
+        const initial = match[1] || '';
+        const finalPart = match[3] || '';
+        const toneDigit = match[4] || '';
+        const toneDisplay = contourEnabled ? toneReplacements[toneDigit] || toneDigit : toneDigit;
+
+        if (initial) {
+            rt.dataset['i'] = initial;
+        }
+        finalSpan.dataset['f'] = finalPart;
+        rt.dataset['t'] = toneDisplay;
+        rt.dataset['reg'] = toneDigit <= '3' ? 'high' : 'low';
+        displayLen = initial.length + finalPart.length + toneDisplay.length;
+    } else {
+        const processed = contourEnabled ? rawPronunciation.replace(regex, digit => toneReplacements[digit]) : rawPronunciation;
+        finalSpan.dataset['f'] = processed;
+        displayLen = processed.length;
+    }
+
+    if (displayLen >= 6) {
         rt.dataset['width'] = 'long';
-    } else if (pronunciation.length === 5) {
+    } else if (displayLen === 5) {
         rt.dataset['width'] = 'mid';
     }
+
+    rt.appendChild(finalSpan);
     ruby.appendChild(rt);
 
     return ruby;
@@ -62,29 +101,66 @@ function isIgnoredElement(element: Element | null): boolean {
     return element instanceof HTMLElement && element.isContentEditable;
 }
 
-function hasJyutpingFont(element: Element | null): boolean {
-    if (!element) {
-        return false;
+function isLightCssColor(color: string): boolean {
+    const rgbMatch = color.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+    if (rgbMatch) {
+        const r = Number(rgbMatch[1]) / 255;
+        const g = Number(rgbMatch[2]) / 255;
+        const b = Number(rgbMatch[3]) / 255;
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55;
     }
-    return JYUTPING_FONT_RE.test(getComputedStyle(element).fontFamily);
+    const okMatch = color.match(/ok(?:lab|lch)\(\s*([\d.]+)(%?)/i);
+    if (okMatch) {
+        const l = okMatch[2] === '%' ? Number(okMatch[1]) / 100 : Number(okMatch[1]);
+        return l > 0.65;
+    }
+    const labMatch = color.match(/(?:^|[^k])(?:lab|lch)\(\s*([\d.]+)(%?)/i);
+    if (labMatch) {
+        return Number(labMatch[1]) > 62;
+    }
+    const colorFnMatch = color.match(/color\(\s*[a-z0-9-]+\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
+    if (colorFnMatch) {
+        const r = Number(colorFnMatch[1]);
+        const g = Number(colorFnMatch[2]);
+        const b = Number(colorFnMatch[3]);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55;
+    }
+    return false;
+}
+
+interface ParentStyleInfo {
+    skipFont: boolean;
+    needsWrap: boolean;
+    isLightText: boolean;
 }
 
 /**
- * Check whether replacing a direct TextNode child of `element` with multiple
- * sibling <ruby> elements would shatter a flex, grid, or webkit-box layout
- * (causing nowrap overflow, unintended per-character gaps, or column stacking).
+ * Inspect the parent's computed style once to detect Jyutping webfonts,
+ * flex/grid/webkit-box containers that need a single wrapper item, and whether
+ * the local text color is light (dark mode or dark/colored banners).
  */
-function needsGroupWrapper(element: Element | null): boolean {
-    let cur = element;
+function inspectParentStyle(element: Element | null): ParentStyleInfo {
+    if (!element) {
+        return { skipFont: true, needsWrap: false, isLightText: false };
+    }
+    const style = getComputedStyle(element);
+    const skipFont = JYUTPING_FONT_RE.test(style.fontFamily);
+    const isLightText = isLightCssColor(style.color);
+
+    let needsWrap = false;
+    let cur: Element | null = element;
+    let curDisplay = style.display;
     while (cur) {
-        const display = getComputedStyle(cur).display;
-        if (display === 'contents') {
+        if (curDisplay === 'contents') {
             cur = cur.parentElement;
+            curDisplay = cur ? getComputedStyle(cur).display : '';
             continue;
         }
-        return STRUCTURAL_PARENT_DISPLAY_RE.test(display);
+        needsWrap = STRUCTURAL_PARENT_DISPLAY_RE.test(curDisplay);
+        break;
     }
-    return false;
+
+    return { skipFont, needsWrap, isLightText };
 }
 
 function getClosestLang(element: Element | null): string {
@@ -132,28 +208,20 @@ function forEachText(node: Node, callback: (node: Node) => void, lang = '') {
     }
 }
 
-const toneReplacements: Record<string, string> = {
-    '1': 'ˉ¹',
-    '2': '´²',
-    '3': '-³',
-    '4': 'ˎ₄',
-    '5': 'ˏ₅',
-    '6': 'ˍ₆',
-};
-
-const regex = /[1-6]/g;
-
 async function convertText(node: Node) {
     const text = node.nodeValue || '';
     if (!text || pendingNodes.get(node) === text) {
         return;
     }
     const initialParent = node.parentElement;
-    if (isIgnoredElement(initialParent) || hasJyutpingFont(initialParent)) {
+    if (isIgnoredElement(initialParent)) {
         return;
     }
-    // Read layout display before awaiting so initial-pass reads batch without layout thrashing.
-    const initialNeedsWrap = needsGroupWrapper(initialParent);
+    // Read computed styles before awaiting so initial-pass reads batch without layout thrashing.
+    const initialStyle = inspectParentStyle(initialParent);
+    if (initialStyle.skipFont) {
+        return;
+    }
 
     pendingNodes.set(node, text);
     try {
@@ -162,12 +230,16 @@ async function convertText(node: Node) {
             return;
         }
         const currentParent = node.parentElement;
-        if (isIgnoredElement(currentParent) || (currentParent !== initialParent && hasJyutpingFont(currentParent))) {
+        if (isIgnoredElement(currentParent)) {
             return;
         }
-        const wrapInGroup = currentParent === initialParent ? initialNeedsWrap : needsGroupWrapper(currentParent);
+        const styleInfo = currentParent === initialParent ? initialStyle : inspectParentStyle(currentParent);
+        if (styleInfo.skipFont) {
+            return;
+        }
+
         let container: DocumentFragment | HTMLSpanElement;
-        if (wrapInGroup) {
+        if (styleInfo.needsWrap) {
             const group = document.createElement('span');
             group.classList.add('inject-jyutping-group');
             container = group;
@@ -178,8 +250,7 @@ async function convertText(node: Node) {
             if (v === null) {
                 container.appendChild(document.createTextNode(k));
             } else {
-                const processedV = contourEnabled ? v.replace(regex, digit => toneReplacements[digit]) : v;
-                container.appendChild(makeRuby(k, processedV));
+                container.appendChild(makeRuby(k, v, styleInfo.isLightText));
             }
         }
         node.parentNode?.replaceChild(container, node);
@@ -233,18 +304,29 @@ function applyRubySize(value: unknown) {
     document.documentElement.dataset['injectJyutpingSize'] = normalizeRubySize(value);
 }
 
+function applyColorMode(value: unknown) {
+    document.documentElement.dataset['injectJyutpingColor'] = value === false ? 'off' : 'on';
+}
+
 let contourEnabled: boolean = false;
 
 browser.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName === 'local' && 'rubySize' in changes) {
+    if (areaName !== 'local') {
+        return;
+    }
+    if ('rubySize' in changes) {
         applyRubySize(changes['rubySize']?.newValue);
+    }
+    if ('colorEnabled' in changes) {
+        applyColorMode(changes['colorEnabled']?.newValue);
     }
 });
 
 async function autoInit() {
-    const storage = await browser.storage.local.get(['enabled', 'contourEnabled', 'rubySize']);
+    const storage = await browser.storage.local.get(['enabled', 'contourEnabled', 'rubySize', 'colorEnabled']);
     contourEnabled = storage['contourEnabled'] === true;
     applyRubySize(storage['rubySize']);
+    applyColorMode(storage['colorEnabled']);
     if (storage['enabled'] !== false) {
         init();
     }

@@ -20,6 +20,9 @@
     "popupRubySizeText": {
         "message": ""
     },
+    "popupColorModeText": {
+        "message": ""
+    },
     "refreshPromptText": {
         "message": "請重新載入頁面以使變更生效。"
     },

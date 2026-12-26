@@ -12,9 +12,23 @@ span.inject-jyutping-group {
 ruby.inject-jyutping {
     --inject-jyutping-rt-size: clamp(0.625rem, 0.58em, 0.95rem);
     --inject-jyutping-lh-factor: 1.92;
+    /* Color-blind-safe Palette 3 (default ON):
+       Initial = indigo-violet, Final = teal, Upper tones (1-3) = amber, Lower tones (4-6) = crimson */
+    --inject-jyutping-c-i: color-mix(in srgb, currentColor 22%, #6d28d9);
+    --inject-jyutping-c-f: color-mix(in srgb, currentColor 18%, #0f766e);
+    --inject-jyutping-c-t-high: color-mix(in srgb, currentColor 15%, #b45309);
+    --inject-jyutping-c-t-low: color-mix(in srgb, currentColor 15%, #dc2626);
     ruby-align: center;
     ruby-position: over;
     line-height: calc(1em + var(--inject-jyutping-lh-factor) * var(--inject-jyutping-rt-size));
+}
+
+/* High-contrast luminous shades for dark themes and colored banners (light text) */
+ruby.inject-jyutping[data-light-text] {
+    --inject-jyutping-c-i: color-mix(in srgb, currentColor 54%, #a78bfa);
+    --inject-jyutping-c-f: color-mix(in srgb, currentColor 50%, #2dd4bf);
+    --inject-jyutping-c-t-high: color-mix(in srgb, currentColor 40%, #fbbf24);
+    --inject-jyutping-c-t-low: color-mix(in srgb, currentColor 46%, #fb7185);
 }
 
 html[data-inject-jyutping-size='sm'] ruby.inject-jyutping {
@@ -25,6 +39,14 @@ html[data-inject-jyutping-size='sm'] ruby.inject-jyutping {
 html[data-inject-jyutping-size='lg'] ruby.inject-jyutping {
     --inject-jyutping-rt-size: clamp(0.6875rem, 0.66em, 1.05rem);
     --inject-jyutping-lh-factor: 1.86;
+}
+
+/* Monochrome fallback when color-coded phonetics are turned off */
+html[data-inject-jyutping-color='off'] ruby.inject-jyutping {
+    --inject-jyutping-c-i: color-mix(in srgb, currentColor 90%, transparent);
+    --inject-jyutping-c-f: color-mix(in srgb, currentColor 90%, transparent);
+    --inject-jyutping-c-t-high: color-mix(in srgb, currentColor 90%, transparent);
+    --inject-jyutping-c-t-low: color-mix(in srgb, currentColor 90%, transparent);
 }
 
 /* When the annotations are hidden, let the host line-height apply again. */
@@ -64,8 +86,28 @@ ruby.inject-jyutping > rt[data-width='long'] {
     padding-inline: 0.08em;
 }
 
-ruby.inject-jyutping > rt::after {
-    content: attr(data-content);
+ruby.inject-jyutping > rt[data-i]::before {
+    content: attr(data-i);
+    color: var(--inject-jyutping-c-i);
+}
+
+ruby.inject-jyutping > rt > span::before {
+    content: attr(data-f);
+    color: var(--inject-jyutping-c-f);
+}
+
+ruby.inject-jyutping > rt[data-t]::after {
+    content: attr(data-t);
+    color: var(--inject-jyutping-c-t-high);
+    font-weight: 500;
+}
+
+ruby.inject-jyutping > rt[data-reg='low']::after {
+    color: var(--inject-jyutping-c-t-low);
+}
+
+html[data-inject-jyutping-color='off'] ruby.inject-jyutping > rt[data-t]::after {
+    font-weight: 400;
 }
 
 html.inject-jyutping-hidden ruby.inject-jyutping > rt {

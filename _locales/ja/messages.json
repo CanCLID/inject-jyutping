@@ -20,6 +20,9 @@
     "popupRubySizeText": {
         "message": "ルビのサイズ"
     },
+    "popupColorModeText": {
+        "message": "声母・韻母・声調の色分け"
+    },
     "refreshPromptText": {
         "message": "変更を有効にするには、ページを再読み込みしてください。"
     },

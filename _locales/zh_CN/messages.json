@@ -20,6 +20,9 @@
     "popupRubySizeText": {
         "message": "拼音大小"
     },
+    "popupColorModeText": {
+        "message": "声韵分色"
+    },
     "refreshPromptText": {
         "message": "请刷新页面使更改生效。"
     },

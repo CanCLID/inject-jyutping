@@ -20,6 +20,9 @@
     "popupRubySizeText": {
         "message": "Annotation size"
     },
+    "popupColorModeText": {
+        "message": "Color-coded phonetics"
+    },
     "refreshPromptText": {
         "message": "Please refresh the page for the change to take effect."
     },

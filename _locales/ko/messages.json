@@ -20,6 +20,9 @@
     "popupRubySizeText": {
         "message": "발음 크기"
     },
+    "popupColorModeText": {
+        "message": "성모·운모·성조 색상"
+    },
     "refreshPromptText": {
         "message": "변경사항을 적용하려면 페이지를 다시 로드하세요."
     },
