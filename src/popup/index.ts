@@ -82,18 +82,17 @@ function renderSegmentedSyllable(target: HTMLElement, plainSyllable: string, con
     sF.textContent = finalPart;
     frag.appendChild(sF);
 
+    const sT = document.createElement('span');
+    sT.className = colorize ? `jp-t ${toneRegClass}` : 'jp-t';
+    sT.textContent = toneDigit;
+    frag.appendChild(sT);
+
     if (contourEnabled) {
         const sC = document.createElement('span');
         sC.className = colorize ? `jp-c jp-c--${toneDigit} ${toneRegClass}` : `jp-c jp-c--${toneDigit}`;
         sC.setAttribute('aria-hidden', 'true');
         frag.appendChild(sC);
     }
-
-    const sT = document.createElement('span');
-    const baseToneClass = colorize ? `jp-t ${toneRegClass}` : 'jp-t';
-    sT.className = contourEnabled ? `${baseToneClass} jp-t--contour jp-t--t${toneDigit}` : baseToneClass;
-    sT.textContent = toneDigit;
-    frag.appendChild(sT);
 
     target.replaceChildren(frag);
 }

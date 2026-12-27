@@ -360,66 +360,105 @@ body[data-color='on'] .cantonese-label > ruby > rt .jp-t--low,
     color: var(--jp-c-t-low);
 }
 
-/* Geometric Chao pitch contours & crisp half-height stepped tone numerals
+/* Chao pitch contour letters appended after the full-size tone digit,
    matching the content script's live contour typography. */
 .jp-c {
     display: inline-block;
-    width: 0.42em;
+    width: 0.38em;
     height: 0.84em;
-    margin-left: 0.06em;
-    margin-right: 0.03em;
-    vertical-align: -0.1em;
-    background-color: currentColor;
+    margin-left: 0.08em;
+    vertical-align: -0.06em;
+    background-repeat: no-repeat;
 }
 
 .jp-c--1 {
-    clip-path: polygon(6% 12%, 94% 12%, 94% 26%, 6% 26%);
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        linear-gradient(
+            color-mix(in srgb, currentColor 36%, transparent),
+            color-mix(in srgb, currentColor 36%, transparent)
+        );
+    background-size:
+        88% 16%,
+        14% 94%;
+    background-position:
+        0% 3%,
+        100% 50%;
 }
 
 .jp-c--2 {
-    clip-path: polygon(8% 60%, 86% 10%, 95% 22%, 17% 72%);
+    background-image:
+        linear-gradient(to top left, transparent 39%, currentColor 43%, currentColor 58%, transparent 62%),
+        linear-gradient(
+            color-mix(in srgb, currentColor 36%, transparent),
+            color-mix(in srgb, currentColor 36%, transparent)
+        );
+    background-size:
+        88% 52%,
+        14% 94%;
+    background-position:
+        0% 5%,
+        100% 50%;
 }
 
 .jp-c--3 {
-    clip-path: polygon(6% 43%, 94% 43%, 94% 57%, 6% 57%);
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        linear-gradient(
+            color-mix(in srgb, currentColor 36%, transparent),
+            color-mix(in srgb, currentColor 36%, transparent)
+        );
+    background-size:
+        88% 16%,
+        14% 94%;
+    background-position:
+        0% 42%,
+        100% 50%;
 }
 
 .jp-c--4 {
-    clip-path: polygon(14% 52%, 94% 82%, 86% 94%, 6% 64%);
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        linear-gradient(
+            color-mix(in srgb, currentColor 36%, transparent),
+            color-mix(in srgb, currentColor 36%, transparent)
+        );
+    background-size:
+        88% 16%,
+        14% 94%;
+    background-position:
+        0% 97%,
+        100% 50%;
 }
 
 .jp-c--5 {
-    clip-path: polygon(6% 82%, 86% 52%, 94% 64%, 14% 94%);
+    background-image:
+        linear-gradient(to top left, transparent 37%, currentColor 41%, currentColor 60%, transparent 64%),
+        linear-gradient(
+            color-mix(in srgb, currentColor 36%, transparent),
+            color-mix(in srgb, currentColor 36%, transparent)
+        );
+    background-size:
+        88% 36%,
+        14% 94%;
+    background-position:
+        0% 68%,
+        100% 50%;
 }
 
 .jp-c--6 {
-    clip-path: polygon(6% 76%, 94% 76%, 94% 90%, 6% 90%);
-}
-
-.jp-t--contour {
-    display: inline-block;
-    font-size: 0.76em;
-    font-weight: 600;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-
-.jp-t--t1,
-.jp-t--t2 {
-    transform: translateY(-0.24em);
-}
-
-.jp-t--t3 {
-    transform: translateY(-0.06em);
-}
-
-.jp-t--t5 {
-    transform: translateY(0.1em);
-}
-
-.jp-t--t4,
-.jp-t--t6 {
-    transform: translateY(0.12em);
+    background-image:
+        linear-gradient(currentColor, currentColor),
+        linear-gradient(
+            color-mix(in srgb, currentColor 36%, transparent),
+            color-mix(in srgb, currentColor 36%, transparent)
+        );
+    background-size:
+        88% 16%,
+        14% 94%;
+    background-position:
+        0% 70%,
+        100% 50%;
 }
 
 .segmented-option:not(:has(.segmented-input:checked)) .color-swatch {
