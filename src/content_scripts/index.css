@@ -96,127 +96,158 @@ ruby.inject-jyutping > rt > span::before {
     color: var(--inject-jyutping-c-f);
 }
 
-ruby.inject-jyutping > rt > span[data-t]::after {
+ruby.inject-jyutping > rt[data-t]::after {
     content: attr(data-t);
     color: var(--inject-jyutping-c-t-high);
     font-weight: 500;
 }
 
-ruby.inject-jyutping > rt[data-reg='low'] > span[data-t]::after {
+ruby.inject-jyutping > rt[data-reg='low']::after {
     color: var(--inject-jyutping-c-t-low);
 }
 
-html[data-inject-jyutping-color='off'] ruby.inject-jyutping > rt > span[data-t]::after {
+html[data-inject-jyutping-color='off'] ruby.inject-jyutping > rt[data-t]::after {
     font-weight: 400;
 }
 
-/* Pure-CSS Chao pitch contour letters appended after the full-size tone digit
-   when tone contour display is on: 4 true level tones (1=55, 3=33, 6=22, 4=11)
-   + 2 rising tones (2=35, 5=23), anchored to a 36% translucent right reference
-   stave with zero data: URIs (100% CSP-safe) and zero selectable text nodes. */
-html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t]::after {
+/* Pure-CSS Chao pitch contour letters (4 true level tones: 1=55, 3=33, 6=22,
+   4=11 + 2 rising tones: 2=35, 5=23) with a crisp 68% reference stave placed
+   before pitch-stepped 0.62em real numerals — 100% CSP-safe (no data: URIs)
+   and zero selectable text nodes inside <rt>. */
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t] > span::after {
     content: '';
     display: inline-block;
-    width: 0.38em;
-    height: 0.84em;
-    margin-left: 0.08em;
-    vertical-align: -0.06em;
+    width: 0.44em;
+    height: 0.9em;
+    margin-left: 0.06em;
+    margin-right: 0.03em;
+    vertical-align: -0.14em;
     color: var(--inject-jyutping-c-t-high);
     background-repeat: no-repeat;
 }
 
-html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-reg='low']::after {
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-reg='low'] > span::after {
     color: var(--inject-jyutping-c-t-low);
 }
 
-html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='1']::after {
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='1'] > span::after {
     background-image:
         linear-gradient(currentColor, currentColor),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 16%,
-        14% 94%;
+        86% 16%,
+        max(1.2px, 24%) 92%;
     background-position:
-        0% 3%,
+        0% 4%,
         100% 50%;
 }
 
-html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='2']::after {
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='2'] > span::after {
     background-image:
-        linear-gradient(to top left, transparent 39%, currentColor 43%, currentColor 58%, transparent 62%),
+        linear-gradient(to top left, transparent 38%, currentColor 42%, currentColor 58%, transparent 62%),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 52%,
-        14% 94%;
+        84% 52%,
+        max(1.2px, 24%) 92%;
     background-position:
         0% 5%,
         100% 50%;
 }
 
-html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='3']::after {
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='3'] > span::after {
     background-image:
         linear-gradient(currentColor, currentColor),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 16%,
-        14% 94%;
+        86% 16%,
+        max(1.2px, 24%) 92%;
     background-position:
         0% 42%,
         100% 50%;
 }
 
-html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='4']::after {
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='4'] > span::after {
     background-image:
         linear-gradient(currentColor, currentColor),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 16%,
-        14% 94%;
+        86% 16%,
+        max(1.2px, 24%) 92%;
     background-position:
-        0% 97%,
+        0% 96%,
         100% 50%;
 }
 
-html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='5']::after {
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='5'] > span::after {
     background-image:
-        linear-gradient(to top left, transparent 37%, currentColor 41%, currentColor 60%, transparent 64%),
+        linear-gradient(to top left, transparent 36%, currentColor 40%, currentColor 60%, transparent 64%),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 36%,
-        14% 94%;
+        84% 36%,
+        max(1.2px, 24%) 92%;
     background-position:
         0% 68%,
         100% 50%;
 }
 
-html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='6']::after {
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='6'] > span::after {
     background-image:
         linear-gradient(currentColor, currentColor),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 16%,
-        14% 94%;
+        86% 16%,
+        max(1.2px, 24%) 92%;
     background-position:
         0% 70%,
         100% 50%;
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t]::after {
+    display: inline-block;
+    font-size: 0.62em;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    margin-left: 0.03em;
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='1']::after,
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='2']::after {
+    transform: translateY(-0.28em);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='3']::after {
+    transform: translateY(-0.08em);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='6']::after {
+    transform: translateY(0.06em);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='5']::after {
+    transform: translateY(0.08em);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='4']::after {
+    transform: translateY(0.2em);
 }
 
 html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-width='mid'] {

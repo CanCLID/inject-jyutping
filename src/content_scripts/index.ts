@@ -56,7 +56,6 @@ function makeRuby(ch: string, rawPronunciation: string, isLightText: boolean): E
             rt.dataset['i'] = initial;
         }
         finalSpan.dataset['f'] = finalPart;
-        finalSpan.dataset['t'] = toneDigit;
         rt.dataset['t'] = toneDigit;
         rt.dataset['reg'] = toneDigit <= '3' ? 'high' : 'low';
         displayLen = initial.length + finalPart.length + 1;

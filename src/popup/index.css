@@ -360,14 +360,15 @@ body[data-color='on'] .cantonese-label > ruby > rt .jp-t--low,
     color: var(--jp-c-t-low);
 }
 
-/* Chao pitch contour letters appended after the full-size tone digit,
+/* Chao pitch contour letters paired with pitch-stepped 0.62em tone numerals,
    matching the content script's live contour typography. */
 .jp-c {
     display: inline-block;
-    width: 0.38em;
-    height: 0.84em;
-    margin-left: 0.08em;
-    vertical-align: -0.06em;
+    width: 0.44em;
+    height: 0.9em;
+    margin-left: 0.06em;
+    margin-right: 0.03em;
+    vertical-align: -0.14em;
     background-repeat: no-repeat;
 }
 
@@ -375,27 +376,27 @@ body[data-color='on'] .cantonese-label > ruby > rt .jp-t--low,
     background-image:
         linear-gradient(currentColor, currentColor),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 16%,
-        14% 94%;
+        86% 16%,
+        max(1.2px, 24%) 92%;
     background-position:
-        0% 3%,
+        0% 4%,
         100% 50%;
 }
 
 .jp-c--2 {
     background-image:
-        linear-gradient(to top left, transparent 39%, currentColor 43%, currentColor 58%, transparent 62%),
+        linear-gradient(to top left, transparent 38%, currentColor 42%, currentColor 58%, transparent 62%),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 52%,
-        14% 94%;
+        84% 52%,
+        max(1.2px, 24%) 92%;
     background-position:
         0% 5%,
         100% 50%;
@@ -405,12 +406,12 @@ body[data-color='on'] .cantonese-label > ruby > rt .jp-t--low,
     background-image:
         linear-gradient(currentColor, currentColor),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 16%,
-        14% 94%;
+        86% 16%,
+        max(1.2px, 24%) 92%;
     background-position:
         0% 42%,
         100% 50%;
@@ -420,27 +421,27 @@ body[data-color='on'] .cantonese-label > ruby > rt .jp-t--low,
     background-image:
         linear-gradient(currentColor, currentColor),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 16%,
-        14% 94%;
+        86% 16%,
+        max(1.2px, 24%) 92%;
     background-position:
-        0% 97%,
+        0% 96%,
         100% 50%;
 }
 
 .jp-c--5 {
     background-image:
-        linear-gradient(to top left, transparent 37%, currentColor 41%, currentColor 60%, transparent 64%),
+        linear-gradient(to top left, transparent 36%, currentColor 40%, currentColor 60%, transparent 64%),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 36%,
-        14% 94%;
+        84% 36%,
+        max(1.2px, 24%) 92%;
     background-position:
         0% 68%,
         100% 50%;
@@ -450,15 +451,45 @@ body[data-color='on'] .cantonese-label > ruby > rt .jp-t--low,
     background-image:
         linear-gradient(currentColor, currentColor),
         linear-gradient(
-            color-mix(in srgb, currentColor 36%, transparent),
-            color-mix(in srgb, currentColor 36%, transparent)
+            color-mix(in srgb, currentColor 68%, transparent),
+            color-mix(in srgb, currentColor 68%, transparent)
         );
     background-size:
-        88% 16%,
-        14% 94%;
+        86% 16%,
+        max(1.2px, 24%) 92%;
     background-position:
         0% 70%,
         100% 50%;
+}
+
+.jp-t--contour {
+    display: inline-block;
+    font-size: 0.62em;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    margin-left: 0.03em;
+}
+
+.jp-t--t1,
+.jp-t--t2 {
+    transform: translateY(-0.28em);
+}
+
+.jp-t--t3 {
+    transform: translateY(-0.08em);
+}
+
+.jp-t--t6 {
+    transform: translateY(0.06em);
+}
+
+.jp-t--t5 {
+    transform: translateY(0.08em);
+}
+
+.jp-t--t4 {
+    transform: translateY(0.2em);
 }
 
 .segmented-option:not(:has(.segmented-input:checked)) .color-swatch {
