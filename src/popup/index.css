@@ -66,7 +66,7 @@
 body {
     --rt-scale: 1;
     margin: 0;
-    min-width: 304px;
+    min-width: 334px;
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -144,11 +144,11 @@ body[data-size='lg'] {
 }
 
 .cantonese-label--primary > ruby {
-    min-width: 2.15em;
+    min-width: 2.45em;
 }
 
 .cantonese-label--secondary > ruby {
-    min-width: 2.38em;
+    min-width: 2.62em;
 }
 
 .cantonese-label > ruby > rt {
@@ -358,6 +358,68 @@ body[data-color='on'] .cantonese-label > ruby > rt .jp-t--high,
 body[data-color='on'] .cantonese-label > ruby > rt .jp-t--low,
 .color-swatch .jp-t--low {
     color: var(--jp-c-t-low);
+}
+
+/* Geometric Chao pitch contours & crisp half-height stepped tone numerals
+   matching the content script's live contour typography. */
+.jp-c {
+    display: inline-block;
+    width: 0.42em;
+    height: 0.84em;
+    margin-left: 0.06em;
+    margin-right: 0.03em;
+    vertical-align: -0.1em;
+    background-color: currentColor;
+}
+
+.jp-c--1 {
+    clip-path: polygon(6% 12%, 94% 12%, 94% 26%, 6% 26%);
+}
+
+.jp-c--2 {
+    clip-path: polygon(8% 60%, 86% 10%, 95% 22%, 17% 72%);
+}
+
+.jp-c--3 {
+    clip-path: polygon(6% 43%, 94% 43%, 94% 57%, 6% 57%);
+}
+
+.jp-c--4 {
+    clip-path: polygon(14% 52%, 94% 82%, 86% 94%, 6% 64%);
+}
+
+.jp-c--5 {
+    clip-path: polygon(6% 82%, 86% 52%, 94% 64%, 14% 94%);
+}
+
+.jp-c--6 {
+    clip-path: polygon(6% 76%, 94% 76%, 94% 90%, 6% 90%);
+}
+
+.jp-t--contour {
+    display: inline-block;
+    font-size: 0.76em;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.jp-t--t1,
+.jp-t--t2 {
+    transform: translateY(-0.24em);
+}
+
+.jp-t--t3 {
+    transform: translateY(-0.06em);
+}
+
+.jp-t--t5 {
+    transform: translateY(0.1em);
+}
+
+.jp-t--t4,
+.jp-t--t6 {
+    transform: translateY(0.12em);
 }
 
 .segmented-option:not(:has(.segmented-input:checked)) .color-swatch {

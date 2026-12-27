@@ -110,6 +110,83 @@ html[data-inject-jyutping-color='off'] ruby.inject-jyutping > rt[data-t]::after 
     font-weight: 400;
 }
 
+/* Pure-CSS geometric Chao pitch contours paired with crisp half-height stepped
+   real numerals (0.76em) so tone digits stay sharp and legible at any size
+   without Unicode superscript/subscript fallback glitches or CSP issues. */
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t] > span::after {
+    content: '';
+    display: inline-block;
+    width: 0.42em;
+    height: 0.84em;
+    margin-left: 0.06em;
+    margin-right: 0.03em;
+    vertical-align: -0.1em;
+    background-color: var(--inject-jyutping-c-t-high);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-reg='low'] > span::after {
+    background-color: var(--inject-jyutping-c-t-low);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='1'] > span::after {
+    clip-path: polygon(6% 12%, 94% 12%, 94% 26%, 6% 26%);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='2'] > span::after {
+    clip-path: polygon(8% 60%, 86% 10%, 95% 22%, 17% 72%);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='3'] > span::after {
+    clip-path: polygon(6% 43%, 94% 43%, 94% 57%, 6% 57%);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='4'] > span::after {
+    clip-path: polygon(14% 52%, 94% 82%, 86% 94%, 6% 64%);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='5'] > span::after {
+    clip-path: polygon(6% 82%, 86% 52%, 94% 64%, 14% 94%);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='6'] > span::after {
+    clip-path: polygon(6% 76%, 94% 76%, 94% 90%, 6% 90%);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t]::after {
+    display: inline-block;
+    font-size: 0.76em;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='1']::after,
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='2']::after {
+    transform: translateY(-0.24em);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='3']::after {
+    transform: translateY(-0.06em);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='5']::after {
+    transform: translateY(0.1em);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='4']::after,
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-t='6']::after {
+    transform: translateY(0.12em);
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-width='mid'] {
+    padding-inline: 0.13em;
+}
+
+html[data-inject-jyutping-contour='on'] ruby.inject-jyutping > rt[data-width='long'] {
+    font-size: calc(var(--inject-jyutping-rt-size) * 0.84);
+    padding-inline: 0.12em;
+}
+
 html.inject-jyutping-hidden ruby.inject-jyutping > rt {
     display: none;
 }

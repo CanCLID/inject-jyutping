@@ -6,14 +6,6 @@ type RubySize = 'sm' | 'md' | 'lg';
 
 const i = browser.i18n.getMessage;
 const JYUTPING_SPLIT_RE = /^(?:(gw|kw|ng|[bpmfdtnlgkhwzcsj])(?=[aeiou]|yu|m[1-6]|ng[1-6])|())([a-z]+)([1-6])$/;
-const toneReplacements: Record<string, string> = {
-    '1': 'ˉ¹',
-    '2': '´²',
-    '3': '-³',
-    '4': 'ˎ₄',
-    '5': 'ˏ₅',
-    '6': 'ˍ₆',
-};
 
 const autoInjectRow = document.getElementById('auto-inject') as HTMLDivElement;
 const autoInjectNativeText = document.getElementById('auto-inject-native-text') as HTMLDivElement;
@@ -24,6 +16,7 @@ const contourDisplayPanel = document.getElementById('contour-display') as HTMLDi
 const contourDisplayNativeText = document.getElementById('contour-display-native-text') as HTMLDivElement;
 const tonePlainRadio = document.getElementById('tone-plain-radio') as HTMLInputElement;
 const toneContourRadio = document.getElementById('tone-contour-radio') as HTMLInputElement;
+const toneContourSwatch = document.getElementById('tone-contour-swatch') as HTMLSpanElement;
 const contourDisplayRts = Array.from(contourDisplayPanel.querySelectorAll('rt'));
 
 const rubySizePanel = document.getElementById('ruby-size') as HTMLDivElement;
@@ -47,7 +40,6 @@ const refreshButton = document.getElementById('refresh-button') as HTMLButtonEle
 const refreshButtonText = document.getElementById('refresh-button-text') as HTMLSpanElement;
 
 let initialEnabled = true;
-let initialContourEnabled = false;
 
 function normalizeRubySize(value: unknown): RubySize {
     return value === 'sm' || value === 'lg' ? value : 'md';
@@ -63,32 +55,44 @@ function getSelectedRubySize(): RubySize {
     return 'md';
 }
 
-function renderSegmentedSyllable(target: HTMLElement, plainSyllable: string, contourEnabled: boolean) {
+function renderSegmentedSyllable(target: HTMLElement, plainSyllable: string, contourEnabled: boolean, colorize = true) {
     const match = plainSyllable.match(JYUTPING_SPLIT_RE);
     if (!match) {
-        target.textContent = contourEnabled ? plainSyllable.replace(/[1-6]/g, d => toneReplacements[d]) : plainSyllable;
+        target.textContent = plainSyllable;
         return;
     }
     const initial = match[1] || '';
     const finalPart = match[3] || '';
     const toneDigit = match[4] || '';
-    const toneDisplay = contourEnabled ? toneReplacements[toneDigit] || toneDigit : toneDigit;
+    const toneRegClass = toneDigit <= '3' ? 'jp-t--high' : 'jp-t--low';
 
     const frag = document.createDocumentFragment();
     if (initial) {
         const sI = document.createElement('span');
-        sI.className = 'jp-i';
+        if (colorize) {
+            sI.className = 'jp-i';
+        }
         sI.textContent = initial;
         frag.appendChild(sI);
     }
     const sF = document.createElement('span');
-    sF.className = 'jp-f';
+    if (colorize) {
+        sF.className = 'jp-f';
+    }
     sF.textContent = finalPart;
     frag.appendChild(sF);
 
+    if (contourEnabled) {
+        const sC = document.createElement('span');
+        sC.className = colorize ? `jp-c jp-c--${toneDigit} ${toneRegClass}` : `jp-c jp-c--${toneDigit}`;
+        sC.setAttribute('aria-hidden', 'true');
+        frag.appendChild(sC);
+    }
+
     const sT = document.createElement('span');
-    sT.className = toneDigit <= '3' ? 'jp-t jp-t--high' : 'jp-t jp-t--low';
-    sT.textContent = toneDisplay;
+    const baseToneClass = colorize ? `jp-t ${toneRegClass}` : 'jp-t';
+    sT.className = contourEnabled ? `${baseToneClass} jp-t--contour jp-t--t${toneDigit}` : baseToneClass;
+    sT.textContent = toneDigit;
     frag.appendChild(sT);
 
     target.replaceChildren(frag);
@@ -110,8 +114,9 @@ function syncPreview() {
     document.body.dataset['size'] = rubySize;
     document.body.dataset['color'] = colorEnabled ? 'on' : 'off';
 
-    colorOffSwatch.textContent = contourEnabled ? 'ziˍ₆' : 'zi6';
-    renderSegmentedSyllable(colorOnSwatch, 'zi6', contourEnabled);
+    renderSegmentedSyllable(toneContourSwatch, 'zi6', true, false);
+    renderSegmentedSyllable(colorOffSwatch, 'zi6', contourEnabled, false);
+    renderSegmentedSyllable(colorOnSwatch, 'zi6', contourEnabled, true);
 
     for (const rt of autoInjectRts) {
         const plain = rt.dataset['plain'];
@@ -131,7 +136,7 @@ function syncPreview() {
 }
 
 function syncRefreshNotice() {
-    const changed = autoInjectCheckbox.checked !== initialEnabled || toneContourRadio.checked !== initialContourEnabled;
+    const changed = autoInjectCheckbox.checked !== initialEnabled;
     refreshPrompt.dataset['visible'] = String(changed);
     refreshPrompt.setAttribute('aria-hidden', String(!changed));
     refreshButton.tabIndex = changed ? 0 : -1;
@@ -149,7 +154,7 @@ function syncRefreshNotice() {
 
     const storage = await browser.storage.local.get(['enabled', 'contourEnabled', 'rubySize', 'colorEnabled']);
     initialEnabled = storage['enabled'] !== false;
-    initialContourEnabled = storage['contourEnabled'] === true;
+    const initialContourEnabled = storage['contourEnabled'] === true;
     const initialSize = normalizeRubySize(storage['rubySize']);
     const initialColorEnabled = storage['colorEnabled'] !== false;
 
@@ -182,7 +187,6 @@ for (const radio of [tonePlainRadio, toneContourRadio]) {
         }
         browser.storage.local.set({ contourEnabled: toneContourRadio.checked });
         syncPreview();
-        syncRefreshNotice();
     });
 }
 
@@ -216,7 +220,6 @@ refreshButton.addEventListener('click', async () => {
         // Ignore tabs that cannot be reloaded (e.g., restricted browser pages).
     }
     initialEnabled = autoInjectCheckbox.checked;
-    initialContourEnabled = toneContourRadio.checked;
     syncRefreshNotice();
     window.close();
 });

@@ -24,22 +24,13 @@ function isTargetLang(locale: string): boolean {
     return lang !== 'ja' && lang !== 'ko' && lang !== 'vi';
 }
 
-const toneReplacements: Record<string, string> = {
-    '1': 'ˉ¹',
-    '2': '´²',
-    '3': '-³',
-    '4': 'ˎ₄',
-    '5': 'ˏ₅',
-    '6': 'ˍ₆',
-};
-
-const regex = /[1-6]/g;
 const JYUTPING_SPLIT_RE = /^(?:(gw|kw|ng|[bpmfdtnlgkhwzcsj])(?=[aeiou]|yu|m[1-6]|ng[1-6])|())([a-z]+)([1-6])$/;
 
 /**
  * Create a ruby element with the character and its pronunciation split into
  * initial, final, and tone pseudo-element slots so each part can be colored
- * independently without introducing selectable text nodes inside <rt>.
+ * independently and contour marks can toggle live via CSS without introducing
+ * selectable text nodes inside <rt>.
  */
 function makeRuby(ch: string, rawPronunciation: string, isLightText: boolean): Element {
     const ruby = document.createElement('ruby');
@@ -60,19 +51,17 @@ function makeRuby(ch: string, rawPronunciation: string, isLightText: boolean): E
         const initial = match[1] || '';
         const finalPart = match[3] || '';
         const toneDigit = match[4] || '';
-        const toneDisplay = contourEnabled ? toneReplacements[toneDigit] || toneDigit : toneDigit;
 
         if (initial) {
             rt.dataset['i'] = initial;
         }
         finalSpan.dataset['f'] = finalPart;
-        rt.dataset['t'] = toneDisplay;
+        rt.dataset['t'] = toneDigit;
         rt.dataset['reg'] = toneDigit <= '3' ? 'high' : 'low';
-        displayLen = initial.length + finalPart.length + toneDisplay.length;
+        displayLen = initial.length + finalPart.length + 1;
     } else {
-        const processed = contourEnabled ? rawPronunciation.replace(regex, digit => toneReplacements[digit]) : rawPronunciation;
-        finalSpan.dataset['f'] = processed;
-        displayLen = processed.length;
+        finalSpan.dataset['f'] = rawPronunciation;
+        displayLen = rawPronunciation.length;
     }
 
     if (displayLen >= 6) {
@@ -386,7 +375,9 @@ function applyColorMode(value: unknown) {
     document.documentElement.dataset['injectJyutpingColor'] = value === false ? 'off' : 'on';
 }
 
-let contourEnabled: boolean = false;
+function applyContourMode(value: unknown) {
+    document.documentElement.dataset['injectJyutpingContour'] = value === true ? 'on' : 'off';
+}
 
 browser.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== 'local') {
@@ -398,11 +389,14 @@ browser.storage.onChanged.addListener((changes, areaName) => {
     if ('colorEnabled' in changes) {
         applyColorMode(changes['colorEnabled']?.newValue);
     }
+    if ('contourEnabled' in changes) {
+        applyContourMode(changes['contourEnabled']?.newValue);
+    }
 });
 
 async function autoInit() {
     const storage = await browser.storage.local.get(['enabled', 'contourEnabled', 'rubySize', 'colorEnabled']);
-    contourEnabled = storage['contourEnabled'] === true;
+    applyContourMode(storage['contourEnabled']);
     applyRubySize(storage['rubySize']);
     applyColorMode(storage['colorEnabled']);
     if (storage['enabled'] !== false) {
