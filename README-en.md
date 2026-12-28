@@ -59,7 +59,7 @@ Automatically adds Cantonese pronunciation (LSHK Jyutping) to Chinese characters
 | Popup Controls | Right-Click Selection Injection |
 | :---: | :---: |
 | <img src="./store/screenshots/01-popup-ui.png" alt="Popup controls" width="420"/> | <img src="./store/screenshots/08-selection-inject-yue.png" alt="Right-click selection injection" width="420"/> |
-| **jyutping.org (Colored Banner & Tone Contours)** | **Cantonese Wikipedia** |
+| **jyutping.org (Monochrome on Colored Banner)** | **Cantonese Wikipedia (Color-Coded & Tone Contours)** |
 | <img src="./store/screenshots/02-jyutping-org.png" alt="jyutping.org preview" width="420"/> | <img src="./store/screenshots/03-wiki-article.png" alt="Cantonese Wikipedia preview" width="420"/> |
 
 ## Development

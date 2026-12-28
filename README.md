@@ -58,7 +58,7 @@
 | 彈出設定面板 | 選定文字右鍵單獨注入 |
 | :---: | :---: |
 | <img src="./store/screenshots/01-popup-ui.png" alt="彈出設定面板預覽" width="420"/> | <img src="./store/screenshots/08-selection-inject-yue.png" alt="選定文字右鍵單獨注入預覽" width="420"/> |
-| **粵拼網站文章頁（深藍橫幅＋調形）** | **粵文維基百科詞條** |
+| **粵拼網站文章頁（深藍橫幅＋單色標音）** | **粵文維基百科詞條（聲韻分色＋趙氏調形）** |
 | <img src="./store/screenshots/02-jyutping-org.png" alt="jyutping.org 文章預覽" width="420"/> | <img src="./store/screenshots/03-wiki-article.png" alt="粵文維基百科詞條預覽" width="420"/> |
 
 ## 開發

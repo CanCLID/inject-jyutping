@@ -27,14 +27,12 @@ Plain-text store descriptions ready to copy-paste directly into store dashboards
 
 24-bit RGB PNGs (`1280×800`, no alpha; Chrome Web Store accepts up to 5):
 
-- `01-popup-ui.png` — Popup controls (color-coded `zi6` vs. tone contours + large + refresh)
-- `02-jyutping-org.png` — `jyutping.org` article with tone contours & colored hero banner
-- `03-wiki-article.png` — Cantonese Wikipedia article
-- `04-wiki-home.png` — Cantonese Wikipedia homepage
-- `05-zhihu.png` — Zhihu Q&A (Simplified Chinese)
-- `06-weibo.png` — Weibo feed (Simplified Chinese)
+- `01-popup-ui.png` — Popup controls (all-off monochrome `zi6` vs. all-on Chao tone contours + color-coded + large + refresh)
+- `02-jyutping-org.png` — `jyutping.org` article (monochrome plain `zi6`, medium size, colored hero banner)
+- `03-wiki-article.png` — Cantonese Wikipedia article (Chao tone contours + color-coded phonetics)
+- `04-wiki-home.png` — Cantonese Wikipedia homepage (Chao tone contours + color-coded phonetics)
+- `05-zhihu.png` — Zhihu Q&A (Simplified Chinese, Chao tone contours + color-coded phonetics)
+- `06-weibo.png` — Weibo feed (Simplified Chinese, color-coded phonetics)
 - `07-selection-inject-zhihu.png` — Right-click selection-only injection (Zhihu)
-- `08-selection-inject-yue.png` — Right-click selection-only injection (`jyutping.org`)
-- `09-spotify.png` — Spotify dark mode + crimson banner Cantopop lyrics
-- `10-netease-music.png` — NetEase Cloud Music Cantopop lyrics (Simplified Chinese)
-- `11-qq-music.png` — QQ Music Cantopop lyrics (Simplified Chinese)
+- `08-selection-inject-yue.png` — Right-click selection-only injection (`jyutping.org`, Chao tone contours + color-coded)
+- `09-spotify.png` — Spotify dark mode + crimson banner Cantopop lyrics (Chao tone contours)
