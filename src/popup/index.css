@@ -89,7 +89,7 @@ body[data-size='lg'] {
     gap: 10px;
 }
 
-/* Primary control row: 自動注入 */
+/* Primary control row: 注入粵拼 */
 .primary-row {
     display: flex;
     align-items: center;

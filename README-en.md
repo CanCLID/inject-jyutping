@@ -79,6 +79,10 @@ To create a production build, run:
 npm run build
 ```
 
+## Acknowledgements
+
+Thank you to [canto.hk Visual Fonts](https://canto.hk/visual-fonts/) for providing Cantonese pronunciation data.
+
 ## Known Limitations & Contact
 
 - **Google Docs**: Since 2021, Google Docs switched to canvas-based rendering, preventing extensions from accessing document text inside Google Docs ([Google Workspace update](https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html)).

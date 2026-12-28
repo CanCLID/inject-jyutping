@@ -78,6 +78,10 @@ npm start
 npm run build
 ```
 
+## 致謝
+
+感謝 [canto.hk 粵語工房（Visual Fonts）](https://canto.hk/visual-fonts/) 提供粵語字音數據。
+
 ## 已知限制與聯絡
 
 - **Google Docs**：自從 2021 年開始，Google Docs 改用基於 canvas 嘅渲染方式，令本程式無法獲取文件內嘅文本，所以冇辦法繼續為 Google Docs 入面嘅漢字標註粵拼（詳見 [Google Workspace 更新公告](https://workspaceupdates.googleblog.com/2021/05/Google-Docs-Canvas-Based-Rendering-Update.html)）。
